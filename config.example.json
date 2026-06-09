@@ -1,0 +1,157 @@
+{
+  "title": "gameKnife 的工作台",
+  "subtitle": "项目 · 投资 · 资讯 · 入口",
+  "name": "gameKnife",
+  "github_token": "",
+  "projects": [
+    {
+      "name": "Personal Dashboard",
+      "description": "随时打开的个人信息聚合台",
+      "repo": "",
+      "url": "",
+      "status": "In Progress",
+      "progress": 70,
+      "tags": [
+        "go",
+        "web"
+      ],
+      "todos": [
+        {
+          "text": "搭建 Go server 与前端",
+          "done": true
+        },
+        {
+          "text": "接入实时新闻 RSS",
+          "done": true
+        },
+        {
+          "text": "接入实时行情",
+          "done": true
+        },
+        {
+          "text": "完善详情页交互",
+          "done": false
+        }
+      ],
+      "milestones": [
+        {
+          "label": "v0.1 跑通",
+          "done": true
+        },
+        {
+          "label": "v1.0 日常使用",
+          "done": false
+        }
+      ]
+    },
+    {
+      "name": "示例：GitHub 实时项目",
+      "description": "填上 repo 字段即可自动拉取最近提交 / Issues / Stars",
+      "repo": "golang/go",
+      "url": "https://github.com/golang/go",
+      "status": "Tracking",
+      "progress": 100,
+      "todos": [],
+      "milestones": []
+    }
+  ],
+  "services": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com",
+      "description": "代码托管",
+      "category": "开发",
+      "icon": "ti:brand-github"
+    },
+    {
+      "name": "Vercel",
+      "url": "https://vercel.com/dashboard",
+      "description": "部署",
+      "category": "开发",
+      "icon": "ti:brand-vercel"
+    },
+    {
+      "name": "Linear",
+      "url": "https://linear.app",
+      "description": "任务",
+      "category": "开发",
+      "icon": "ti:checklist"
+    },
+    {
+      "name": "Gmail",
+      "url": "https://mail.google.com",
+      "description": "邮箱",
+      "category": "日常",
+      "icon": "ti:mail"
+    },
+    {
+      "name": "Calendar",
+      "url": "https://calendar.google.com",
+      "description": "日历",
+      "category": "日常",
+      "icon": "ti:calendar"
+    },
+    {
+      "name": "Notion",
+      "url": "https://notion.so",
+      "description": "笔记",
+      "category": "日常",
+      "icon": "ti:brand-notion"
+    },
+    {
+      "name": "Binance",
+      "url": "https://www.binance.com",
+      "description": "交易",
+      "category": "投资",
+      "icon": "ti:coin"
+    },
+    {
+      "name": "TradingView",
+      "url": "https://tradingview.com",
+      "description": "行情图表",
+      "category": "投资",
+      "icon": "ti:chart-line"
+    }
+  ],
+  "stocks": {
+    "symbols": [
+      {
+        "symbol": "000001.SS",
+        "name": "上证指数"
+      },
+      {
+        "symbol": "000016.SS",
+        "name": "上证50"
+      },
+      {
+        "symbol": "000688.SS",
+        "name": "科创50"
+      },
+      {
+        "symbol": "000300.SS",
+        "name": "沪深300"
+      },
+      {
+        "symbol": "399006.SZ",
+        "name": "创业板指"
+      }
+    ]
+  },
+  "news": {
+    "max_items": 25,
+    "feeds": [
+      {
+        "name": "Hacker News",
+        "url": "https://hnrss.org/frontpage"
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/rss/index.xml"
+      },
+      {
+        "name": "MIT Tech Review",
+        "url": "https://www.technologyreview.com/feed/"
+      }
+    ]
+  }
+}

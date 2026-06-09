@@ -1,0 +1,16 @@
+# local runtime config (contains tokens / private data)
+config.json
+config.json.bak
+config.json.tmp
+
+# docker volume
+/data/
+
+# build artifacts
+/personal-dashboard
+/personal-dashboard.exe
+*.exe
+/out/
+
+# FUSE temp files
+.fuse_hidden*

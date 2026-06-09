@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.24.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="title">Dashboard</h1>
+      <p id="subtitle"></p>
+    </div>
+    <div class="meta">
+      <div id="clock" class="clock"></div>
+      <button id="palette" class="icon-btn" title="换个背景配色">◐</button>
+      <button id="settings" class="icon-btn" title="设置">⚙</button>
+      <button id="reload" class="icon-btn" title="刷新全部数据">↻</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card card-wide" id="projects-card">
+      <div class="card-head">
+        <h2>项目</h2>
+        <span class="badge" id="projects-count"></span>
+      </div>
+      <div class="card-body" id="projects"></div>
+    </section>
+
+    <section class="card" id="stocks-card">
+      <div class="card-head">
+        <h2>投资</h2>
+        <span class="badge" id="stocks-updated"></span>
+      </div>
+      <div class="card-body" id="stocks"></div>
+    </section>
+
+    <section class="card card-wide" id="services-card">
+      <div class="card-head">
+        <h2>入口</h2>
+        <button class="link-btn" id="svc-expand">全部 →</button>
+      </div>
+      <div class="card-body" id="services"></div>
+    </section>
+
+    <section class="card" id="news-card">
+      <div class="card-head">
+        <h2>资讯</h2>
+        <button class="link-btn" id="news-expand">全部 →</button>
+      </div>
+      <div class="card-body" id="news"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-inner">
+      <button class="overlay-close" id="overlay-close">×</button>
+      <div id="overlay-content"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
