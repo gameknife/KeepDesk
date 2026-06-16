@@ -129,14 +129,15 @@ var yahooClient = func() *http.Client {
 }()
 
 type StockQuote struct {
-	Symbol        string  `json:"symbol"`
-	Name          string  `json:"name"`
-	Currency      string  `json:"currency"`
-	Price         float64 `json:"price"`
-	Change        float64 `json:"change"`
-	ChangePercent float64 `json:"change_percent"`
-	Live          bool    `json:"live"`
-	Error         string  `json:"error,omitempty"`
+	Symbol        string    `json:"symbol"`
+	Name          string    `json:"name"`
+	Currency      string    `json:"currency"`
+	Price         float64   `json:"price"`
+	Change        float64   `json:"change"`
+	ChangePercent float64   `json:"change_percent"`
+	Sparkline     []float64 `json:"sparkline,omitempty"`
+	Live          bool      `json:"live"`
+	Error         string    `json:"error,omitempty"`
 	autoName      string
 }
 
@@ -165,7 +166,10 @@ func fetchStocks(s Stocks) []StockQuote {
 
 func fetchQuote(symbol string) StockQuote {
 	key := "yf:" + symbol
-	return cached(key, 60*time.Second, func() interface{} {
+	// 2 min cache: one chart call returns price + intraday sparkline together,
+	// so this is the only throttle. Short enough that the 5-min auto-poll still
+	// refetches, but coalesces rapid manual refreshes (Yahoo throttles hard).
+	return cached(key, 2*time.Minute, func() interface{} {
 		var q StockQuote
 		hosts := []string{"query1.finance.yahoo.com", "query2.finance.yahoo.com"}
 		for attempt := 0; attempt < 2; attempt++ {
@@ -187,7 +191,7 @@ func fetchQuote(symbol string) StockQuote {
 // like ^GSPC (-> %5EGSPC) and 000001.SS work. Returns "" error on success.
 func yahooChart(host, symbol string) (StockQuote, string) {
 	q := StockQuote{Symbol: symbol}
-	u := "https://" + host + "/v8/finance/chart/" + url.PathEscape(symbol) + "?range=1d&interval=1d"
+	u := "https://" + host + "/v8/finance/chart/" + url.PathEscape(symbol) + "?range=1d&interval=15m&includePrePost=false"
 	req, _ := http.NewRequest("GET", u, nil)
 	req.Header.Set("User-Agent", browserUA)
 	req.Header.Set("Accept", "application/json,text/plain,*/*")
@@ -211,6 +215,11 @@ func yahooChart(host, symbol string) (StockQuote, string) {
 					ChartPreviousClose float64 `json:"chartPreviousClose"`
 					PreviousClose      float64 `json:"previousClose"`
 				} `json:"meta"`
+				Indicators struct {
+					Quote []struct {
+						Close []float64 `json:"close"`
+					} `json:"quote"`
+				} `json:"indicators"`
 			} `json:"result"`
 		} `json:"chart"`
 	}
@@ -220,7 +229,8 @@ func yahooChart(host, symbol string) (StockQuote, string) {
 	if len(data.Chart.Result) == 0 {
 		return q, "no data for " + symbol
 	}
-	m := data.Chart.Result[0].Meta
+	r := data.Chart.Result[0]
+	m := r.Meta
 	prev := m.PreviousClose
 	if prev == 0 {
 		prev = m.ChartPreviousClose
@@ -235,6 +245,13 @@ func yahooChart(host, symbol string) (StockQuote, string) {
 	if prev != 0 {
 		q.Change = q.Price - prev
 		q.ChangePercent = q.Change / prev * 100
+	}
+	if len(r.Indicators.Quote) > 0 {
+		for _, v := range r.Indicators.Quote[0].Close {
+			if v != 0 {
+				q.Sparkline = append(q.Sparkline, v)
+			}
+		}
 	}
 	q.Live = q.Price != 0
 	if !q.Live {

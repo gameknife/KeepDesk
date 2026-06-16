@@ -22,9 +22,9 @@ WORKDIR /data
 
 COPY --from=build /out/dashboard /app/dashboard
 
-EXPOSE 8787
+EXPOSE 60737
 # /data holds the live config.json (+ .bak). Mount it to persist settings.
 VOLUME ["/data"]
 
 ENTRYPOINT ["/app/dashboard"]
-CMD ["-addr", ":8787", "-config", "/data/config.json"]
+CMD ["-addr", ":60737", "-config", "/data/config.json"]

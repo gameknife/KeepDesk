@@ -19,6 +19,13 @@ function iconHTML(icon) {
   return esc(icon);
 }
 
+// Deterministic color from a string: djb2-style hash folded into an HSL hue.
+function nameColor(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = s.charCodeAt(i) + ((h << 5) - h);
+  return `hsl(${((h % 360) + 360) % 360},80%,60%)`;
+}
+
 // Curated picker sets.
 const ICON_EMOJIS = ["🔗","🐙","▲","📐","✉️","📅","📝","💹","📈","📉","💰","🪙","🛒","🌐","🏠","⚙️","🔍","⭐","❤️","🔖","📁","☁️","⬇️","⬆️","💻","🧠","🤖","🚀","🔥","🏆","💼","🏦","✈️","🚗","🎵","🎬","📷","📚","📰","💬","📞","🔔","🔒","🔑","🎮","🎨","☕","🍔","🌙","☀️"];
 const ICON_TABLER = ["brand-github","brand-google","brand-x","brand-twitter","brand-youtube","brand-instagram","brand-facebook","brand-linkedin","brand-tiktok","brand-figma","brand-notion","brand-slack","brand-discord","brand-telegram","brand-wechat","brand-spotify","brand-apple","brand-windows","brand-android","brand-chrome","brand-firefox","brand-vercel","brand-openai","brand-vscode","brand-docker","brand-git","brand-npm","brand-python","brand-golang","brand-react","mail","calendar","clock","home","settings","user","users","search","star","heart","bookmark","file","folder","cloud","download","upload","terminal","code","database","server","chart-bar","chart-line","wallet","coin","currency-dollar","building-bank","shopping-cart","world","map-pin","camera","photo","music","video","book","news","message-circle","phone","bell","lock","key","rocket","bulb","flame","trophy","briefcase","plane","car","robot","brain","device-laptop","device-desktop","device-mobile","link","external-link","calendar-event","checklist","notes","mail-opened","credit-card"];
@@ -192,7 +199,19 @@ function showProjectDetail(i) {
   }
   row.innerHTML = stats;
   c.appendChild(row);
-  c.insertAdjacentHTML("beforeend", `<div class="ov-bar"><i style="width:${p.progress || 0}%"></i></div>`);
+  const barWrap = el("div", "ov-bar clickable");
+  const barFill = el("i", "");
+  barFill.style.width = (p.progress || 0) + "%";
+  barWrap.appendChild(barFill);
+  barWrap.onclick = (e) => {
+    const rect = barWrap.getBoundingClientRect();
+    const pct = Math.round(Math.max(0, Math.min(100, (e.clientX - rect.left) / rect.width * 100)));
+    barFill.style.width = pct + "%";
+    row.querySelector(".ov-stat .n").textContent = pct + "%";
+    p.progress = pct;
+    persistProjectMeta(i, p.todos || [], p.milestones || [], null, pct);
+  };
+  c.appendChild(barWrap);
 
   if (p.repo && live.last_commit) {
     c.insertAdjacentHTML("beforeend",
@@ -281,29 +300,46 @@ function showProjectDetail(i) {
 }
 
 let projSaveTimer = null;
-function persistProjectMeta(i, todos, miles, statusEl) {
-  if (statusEl) { statusEl.textContent = "保存中…"; statusEl.className = "ov-save"; }
+let projSavePending = null;
+function persistProjectMeta(i, todos, miles, statusEl, progress) {
+  // Merge into the pending save so a value set by an earlier call (e.g. a
+  // progress change) is not dropped when a later call (e.g. toggling a todo)
+  // clears and reschedules this shared debounce timer.
+  const prev = projSavePending && projSavePending.i === i ? projSavePending : null;
+  projSavePending = {
+    i,
+    todos,
+    miles,
+    statusEl: statusEl || (prev && prev.statusEl) || null,
+    progress: typeof progress === "number" ? progress : (prev && prev.progress),
+  };
+  if (projSavePending.statusEl) { projSavePending.statusEl.textContent = "保存中…"; projSavePending.statusEl.className = "ov-save"; }
   clearTimeout(projSaveTimer);
   projSaveTimer = setTimeout(async () => {
+    const p = projSavePending;
+    projSavePending = null;
+    projSaveTimer = null;
     try {
       const cfg = await getJSON("/api/config");
-      if (!cfg.projects || !cfg.projects[i]) throw new Error("project not found");
-      cfg.projects[i].todos = todos.filter((t) => (t.text || "").trim());
-      cfg.projects[i].milestones = miles.filter((m) => (m.label || "").trim());
+      if (!cfg.projects || !cfg.projects[p.i]) throw new Error("project not found");
+      cfg.projects[p.i].todos = p.todos.filter((t) => (t.text || "").trim());
+      cfg.projects[p.i].milestones = p.miles.filter((m) => (m.label || "").trim());
+      if (typeof p.progress === "number") cfg.projects[p.i].progress = p.progress;
       const r = await fetch("/api/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(cfg),
       });
       if (!r.ok) throw new Error("save failed");
-      if (STATE.projects[i]) {
-        STATE.projects[i].todos = cfg.projects[i].todos;
-        STATE.projects[i].milestones = cfg.projects[i].milestones;
+      if (STATE.projects[p.i]) {
+        STATE.projects[p.i].todos = cfg.projects[p.i].todos;
+        STATE.projects[p.i].milestones = cfg.projects[p.i].milestones;
+        if (typeof p.progress === "number") STATE.projects[p.i].progress = p.progress;
       }
-      if (statusEl) { statusEl.textContent = "已保存"; statusEl.className = "ov-save ok"; setTimeout(() => { statusEl.textContent = ""; }, 1600); }
+      if (p.statusEl) { p.statusEl.textContent = "已保存"; p.statusEl.className = "ov-save ok"; setTimeout(() => { p.statusEl.textContent = ""; }, 1600); }
       loadProjects();
     } catch (e) {
-      if (statusEl) { statusEl.textContent = "保存失败"; statusEl.className = "ov-save err"; }
+      if (p.statusEl) { p.statusEl.textContent = "保存失败"; p.statusEl.className = "ov-save err"; }
     }
   }, 600);
 }
@@ -326,7 +362,8 @@ async function loadServices() {
       groups[cat].forEach((s) => {
         const a = el("a", "svc");
         a.href = s.url; a.target = "_blank";
-        a.innerHTML = `<span class="ico">${iconHTML(s.icon)}</span>
+        a.innerHTML = `<span class="svc-bar" style="background:${nameColor(s.name)}"></span>
+          <span class="ico">${iconHTML(s.icon)}</span>
           <span class="txt"><b>${esc(s.name)}</b>${s.description ? `<span>${esc(s.description)}</span>` : ""}</span>`;
         tiles.appendChild(a);
       });
@@ -372,7 +409,7 @@ function showAllServices() {
       const a = el("a", "launch-item");
       a.href = s.url; a.target = "_blank";
       a.innerHTML =
-        `<span class="launch-ico">${iconHTML(s.icon)}</span>` +
+        `<span class="launch-ico" style="--ico-bg:${nameColor(s.name)}">${iconHTML(s.icon)}</span>` +
         `<span class="launch-name">${esc(s.name)}</span>`;
       grid.appendChild(a);
     });
@@ -394,10 +431,28 @@ function showAllServices() {
 }
 
 // ---------- Stocks ----------
-function fmtPrice(v, cur) {
-  const n = Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const sym = cur === "USD" ? "$" : "";
-  return `${sym}${n}${cur && cur !== "USD" ? " " + cur : ""}`;
+function fmtPrice(v) {
+  return Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+let _sparkSeq = 0;
+function sparkSVG(data, cls) {
+  if (!data || data.length < 2) return "";
+  const w = 80, h = 32, pad = 2;
+  const n = data.length;
+  const lo = Math.min(...data), hi = Math.max(...data);
+  const range = hi - lo || 1;
+  const step = (w - pad * 2) / (n - 1);
+  const pts = data.map((v, i) => {
+    const x = pad + i * step;
+    const y = h - pad - ((v - lo) / range) * (h - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const gid = "spark" + (++_sparkSeq);
+  return `<svg class="spark ${cls}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.3"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="${pts.join(" ")} ${pad + (n - 1) * step},${h} ${pad},${h}" fill="url(#${gid})"/>
+    <polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>`;
 }
 async function loadStocks() {
   const box = $("#stocks");
@@ -416,10 +471,13 @@ async function loadStocks() {
       const r = el("div", "holding");
       if (!q.live && q.error) { anyErr = q.error; r.title = q.error; }
       r.innerHTML =
-        `<div class="h-name">${esc(q.symbol)}<span>${esc(q.name || "")}${q.live ? '<i class="live-dot" title="实时"></i>' : ""}</span></div>
-         <div class="h-right">
-           <div class="h-val">${q.live ? fmtPrice(q.price, q.currency) : "—"}</div>
-           <div class="h-pnl ${c}">${q.live ? sign + q.change_percent.toFixed(2) + "%" : (q.error ? "获取失败" : "")}</div>
+        `<div class="h-name"><span class="h-sname">${esc(q.name || "")}</span><span class="h-ssym">${esc(q.symbol)}${q.live ? '<i class="live-dot" title="实时"></i>' : ""}</span></div>
+         <div class="h-spark-right">
+           ${q.sparkline && q.sparkline.length > 1 ? `<div class="h-spark">${sparkSVG(q.sparkline, c)}</div>` : '<div class="h-spark"></div>'}
+           <div class="h-right">
+             <div class="h-val">${q.live ? fmtPrice(q.price) : "—"}</div>
+             <div class="h-pnl ${c}">${q.live ? sign + q.change_percent.toFixed(2) + "%" : (q.error ? "获取失败" : "")}</div>
+           </div>
          </div>`;
       box.appendChild(r);
     });

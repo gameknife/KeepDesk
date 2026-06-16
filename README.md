@@ -20,7 +20,7 @@ cd personal-dashboard
 go run .
 ```
 
-然后浏览器打开 http://localhost:8787
+然后浏览器打开 http://localhost:60737
 
 编译成单个可执行文件（之后双击或命令行直接运行，不再需要 Go）：
 
@@ -76,17 +76,17 @@ go build -o personal-dashboard .
 docker compose up -d --build
 ```
 
-打开 http://服务器IP:8787 。配置持久化在宿主机 `./data/` 目录。
+打开 http://服务器IP:60737 。配置持久化在宿主机 `./data/` 目录。
 
 ### 纯 docker
 
 ```bash
 docker build -t personal-dashboard .
-docker run -d --name personal-dashboard -p 8787:8787 -v "$(pwd)/data:/data" --restart unless-stopped personal-dashboard
+docker run -d --name personal-dashboard -p 60737:60737 -v "$(pwd)/data:/data" --restart unless-stopped personal-dashboard
 ```
 
 ### 自定义
 
-- 改端口：映射改成 `-p 9000:8787` 即可（容器内固定 8787）。
+- 改端口：映射改成 `-p 9000:60737` 即可（容器内固定 60737）。
 - 想用现成配置：把你的 `config.json` 放进挂载目录 `./data/` 再启动，程序就不会用模板覆盖（只在文件缺失时才生成）。
 - 数据源说明见上文「配置」一节；GitHub Token、股票代码、RSS 源等都在页面 ⚙ 设置里改，或直接编辑 `./data/config.json`。

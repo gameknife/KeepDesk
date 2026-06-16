@@ -60,7 +60,7 @@ func ensureConfig(path string) {
 }
 
 func main() {
-	addr := flag.String("addr", ":8787", "listen address")
+	addr := flag.String("addr", ":60737", "listen address")
 	configFlag := flag.String("config", "config.json", "path to config.json")
 	flag.Parse()
 

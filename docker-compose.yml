@@ -4,7 +4,7 @@ services:
     image: personal-dashboard
     container_name: personal-dashboard
     ports:
-      - "8787:8787"
+      - "60737:60737"
     volumes:
       # Persists config.json (and its .bak). On first run this folder is empty
       # and the app seeds config.json from the built-in template.
