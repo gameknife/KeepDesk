@@ -102,7 +102,12 @@ func writeJSON(w http.ResponseWriter, v interface{}) {
 
 func handleMeta(w http.ResponseWriter, r *http.Request) {
 	c := getConfig()
-	writeJSON(w, map[string]string{"title": c.Title, "subtitle": c.Subtitle, "name": c.Name})
+	writeJSON(w, map[string]string{
+		"title":              c.Title,
+		"subtitle":           c.Subtitle,
+		"name":               c.Name,
+		"stock_color_scheme": c.Stocks.ColorScheme,
+	})
 }
 
 func handleProjects(w http.ResponseWriter, r *http.Request) {

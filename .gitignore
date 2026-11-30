@@ -1,7 +1,8 @@
-# local runtime config (contains tokens / private data)
+# local runtime config & desktop webview data (contains tokens / private data)
 config.json
 config.json.bak
 config.json.tmp
+.private/
 
 # docker volume
 /data/
@@ -9,8 +10,10 @@ config.json.tmp
 # build artifacts
 /personal-dashboard
 /personal-dashboard.exe
+/PersonalDashboard.exe
 *.exe
 /out/
+/src-tauri/target/
 
 # FUSE temp files
 .fuse_hidden*

@@ -60,7 +60,8 @@ type Service struct {
 }
 
 type Stocks struct {
-	Symbols []Stock `json:"symbols"`
+	ColorScheme string  `json:"color_scheme"`
+	Symbols     []Stock `json:"symbols"`
 }
 
 type Stock struct {
@@ -86,6 +87,9 @@ var (
 func applyDefaults(c *Config) {
 	if c.News.MaxItems == 0 {
 		c.News.MaxItems = 20
+	}
+	if c.Stocks.ColorScheme != "cn" && c.Stocks.ColorScheme != "us" {
+		c.Stocks.ColorScheme = "cn"
 	}
 }
 

@@ -1,19 +1,37 @@
 # Personal Dashboard
 
-随时打开的个人信息聚合台。Go 单文件 server，前端用 `go:embed` 打包进可执行文件——编译出一个 binary 就能跑，无外部依赖。
+随时打开的个人信息聚合台。支持编译成 **Windows 单文件绿色桌面应用 (`PersonalDashboard.exe`)**（基于 Tauri 2 + 系统 WebView2，双击即用、随身携带），同时保留原有的 Go 网页服务与 Docker 部署方式。
+
+## 桌面绿色版（推荐）
+
+Windows 10/11 x64 可直接双击根目录的 **`PersonalDashboard.exe`** 启动，无需打开浏览器或终端，关闭窗口即退出。应用使用系统内置的 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+
+- **开箱即用**：把 `PersonalDashboard.exe` 复制到任意可写空目录双击，首次运行会自动用内置模板生成 `config.json`。
+- **随身携带**：把 `PersonalDashboard.exe` 和同目录的 `config.json` 一起拷贝到 U 盘或新电脑，所有项目、入口、股票与 RSS 订阅原样保留；分发给他人只需单个 `PersonalDashboard.exe`。
+- **本地数据**：配置保存在 EXE 同目录的 `config.json`（含自动备份 `config.json.bak`），WebView2 缓存保存在 `.private/webview/`。点击服务入口、新闻和项目链接会自动用系统默认浏览器打开。
+
+### 构建 Windows 绿色版
+
+需要安装 Rust stable（MSVC x64）、Visual Studio C++ 构建工具和 Windows SDK。在项目根目录执行：
+
+```powershell
+.\scripts\build-app.ps1
+```
+
+产物为根目录的 `PersonalDashboard.exe`。
 
 ## 四大板块
 
-- **项目进度**（重点）— 手填进度 / 状态 / 待办 / 里程碑；填上 `repo` 字段还会实时拉 GitHub 的最近提交、Issues、Stars。点卡片看详情（纯黑背景）。
-- **服务入口**（重点）— 常用服务的快捷入口，按分类分组。
-- **投资总览** — 加密货币走 CoinGecko 实时行情（免费、无需 key），其余手填价格；自动算市值与盈亏。
-- **最新消息** — 你关注的 RSS/Atom 源，server 端实时抓取、合并、按时间排序。
+- **项目进度**（重点）— 手填进度 / 状态 / 待办 / 里程碑；填上 `repo` 字段还会实时拉 GitHub 的最近提交、Issues、Stars。点卡片看详情（纯黑背景），支持直接勾选/编辑待办与里程碑。
+- **服务入口**（重点）— 常用服务的快捷入口，按分类分组，支持搜索与全屏启动台。
+- **投资行情** — 股票/指数/加密走 Yahoo Finance 实时行情（免费、无需 key）。
+- **最新消息** — 你关注的 RSS/Atom 源，后台实时抓取、合并、按时间排序。
 
-视觉：总览页是 OpenAI 风格的流动蓝色渐变背景；详情页是纯黑背景，专注看文字。
+视觉：总览页是流动渐变背景（内置多套配色，夜间自动切换深色系）；详情页是纯黑背景，专注看文字。
 
-## 运行
+## 网页 / Go 服务模式（可选）
 
-需要 Go 1.21+。
+仍可用 Go 1.21+ 运行原有网页版：
 
 ```bash
 cd personal-dashboard

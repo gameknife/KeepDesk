@@ -114,6 +114,7 @@
     }
   ],
   "stocks": {
+    "color_scheme": "cn",
     "symbols": [
       {
         "symbol": "000001.SS",

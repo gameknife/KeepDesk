@@ -74,10 +74,89 @@ function iconField(item) {
   return wrap;
 }
 
+const TAURI_GET_COMMANDS = {
+  "/api/meta": "get_meta",
+  "/api/projects": "get_projects",
+  "/api/services": "get_services",
+  "/api/stocks": "get_stocks",
+  "/api/news": "get_news",
+  "/api/config": "get_config",
+  "/api/reload": "reload_config",
+};
+
+function tauriInvoke() {
+  return window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+}
+
 async function getJSON(url) {
+  const invoke = tauriInvoke();
+  if (invoke && TAURI_GET_COMMANDS[url]) {
+    return invoke(TAURI_GET_COMMANDS[url]);
+  }
   const r = await fetch(url, { cache: "no-store" });
   if (!r.ok) throw new Error(url + " -> " + r.status);
   return r.json();
+}
+
+async function saveConfig(cfg) {
+  const invoke = tauriInvoke();
+  if (invoke) {
+    return invoke("save_config", { config: cfg });
+  }
+  const r = await fetch("/api/config", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(cfg),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || "保存失败");
+  return j;
+}
+
+async function reloadBackendConfig() {
+  const invoke = tauriInvoke();
+  if (invoke) {
+    return invoke("reload_config").catch(() => {});
+  }
+  return fetch("/api/reload").catch(() => {});
+}
+
+function initDesktopChrome() {
+  const invoke = tauriInvoke();
+  if (!invoke) return;
+  document.body.classList.add("is-desktop");
+  const bar = $("#win-bar");
+  if (bar) bar.hidden = false;
+
+  const maxIcon = '<svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+  const restoreIcon = '<svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.5" y="3" width="5.5" height="5.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M3.2 3V2.2c0-.4.3-.7.7-.7h3.9c.4 0 .7.3.7.7v3.9c0 .4-.3.7-.7.7H7" fill="none" stroke="currentColor" stroke-width="1.15"/></svg>';
+
+  const minBtn = $("#win-min");
+  const maxBtn = $("#win-max");
+  const closeBtn = $("#win-close");
+  const toggleMax = () => {
+    invoke("win_toggle_maximize").then((isMax) => {
+      if (!maxBtn) return;
+      maxBtn.innerHTML = isMax ? restoreIcon : maxIcon;
+      maxBtn.title = isMax ? "还原" : "最大化";
+    }).catch(() => {});
+  };
+  if (minBtn) minBtn.onclick = () => invoke("win_minimize").catch(() => {});
+  if (maxBtn) maxBtn.onclick = toggleMax;
+  if (closeBtn) closeBtn.onclick = () => invoke("win_close").catch(() => {});
+
+  const isInteractive = (el) => !!(el && el.closest && el.closest("button, a, input, select, textarea"));
+  [$("#win-drag"), $("#topbar")].forEach((zone) => {
+    if (!zone) return;
+    zone.addEventListener("mousedown", (e) => {
+      if (e.button !== 0 || isInteractive(e.target)) return;
+      if (e.detail === 2) {
+        toggleMax();
+      } else {
+        invoke("win_start_drag").catch(() => {});
+      }
+    });
+  });
 }
 
 let STATE = { projects: [], services: [], stocks: [], news: [] };
@@ -118,12 +197,16 @@ const SUBLINES = [
   "新的一天，继续推进",
   "你关注的一切都在这里",
 ];
+function applyStockColorScheme(scheme) {
+  document.documentElement.dataset.stockColors = scheme === "us" ? "us" : "cn";
+}
 async function loadMeta() {
   let name = "";
   try {
     const m = await getJSON("/api/meta");
     name = m.name || "";
     document.title = m.title || "Dashboard";
+    applyStockColorScheme(m.stock_color_scheme);
   } catch (e) {}
   const h = new Date().getHours();
   $("#title").textContent = greetingWord(h) + (name ? "，" + name : "");
@@ -290,12 +373,7 @@ function persistProjectMeta(i, todos, miles, statusEl) {
       if (!cfg.projects || !cfg.projects[i]) throw new Error("project not found");
       cfg.projects[i].todos = todos.filter((t) => (t.text || "").trim());
       cfg.projects[i].milestones = miles.filter((m) => (m.label || "").trim());
-      const r = await fetch("/api/config", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(cfg),
-      });
-      if (!r.ok) throw new Error("save failed");
+      await saveConfig(cfg);
       if (STATE.projects[i]) {
         STATE.projects[i].todos = cfg.projects[i].todos;
         STATE.projects[i].milestones = cfg.projects[i].milestones;
@@ -492,8 +570,10 @@ function field(obj, key, label, opts) {
     input = el("select");
     (opts.options || []).forEach((o) => {
       const op = el("option");
-      op.value = o; op.textContent = o;
-      if ((obj[key] || "") === o) op.selected = true;
+      const val = typeof o === "object" && o !== null ? o.value : o;
+      const text = typeof o === "object" && o !== null ? o.label : o;
+      op.value = val; op.textContent = text;
+      if ((obj[key] || "") === val) op.selected = true;
       input.appendChild(op);
     });
   } else {
@@ -617,6 +697,17 @@ function buildSettings() {
     ],
     () => ({ symbol: "", name: "" })
   );
+  const stockColorWrap = el("div", "set-grid");
+  stockColorWrap.appendChild(
+    field(CFG.stocks, "color_scheme", "涨跌配色", {
+      type: "select",
+      options: [
+        { value: "cn", label: "红涨绿跌（中国）" },
+        { value: "us", label: "绿涨红跌（美股/国际）" },
+      ],
+    })
+  );
+  stocks.insertBefore(stockColorWrap, stocks.firstChild);
   stocks.insertBefore(el("p", "set-hint", "行情来自 Yahoo Finance。代码示例：美股 AAPL、加密 BTC-USD、美指 ^GSPC；A股沪市 000001.SS / 600519.SS，深市 399006.SZ / 000001.SZ；港股 0700.HK。显示名留空会自动获取。"), stocks.firstChild);
 
   // --- news ---
@@ -664,13 +755,7 @@ function buildSettings() {
   save.onclick = async () => {
     status.className = "set-status"; status.textContent = "保存中…";
     try {
-      const r = await fetch("/api/config", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(CFG),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.error) throw new Error(j.error || "保存失败");
+      await saveConfig(CFG);
       status.className = "set-status ok"; status.textContent = "已保存 ✓";
       loadMeta(); refreshAll();
       setTimeout(closeOverlay, 700);
@@ -691,7 +776,8 @@ async function openSettings() {
   catch (e) { CFG = {}; }
   CFG.projects = CFG.projects || [];
   CFG.services = CFG.services || [];
-  CFG.stocks = CFG.stocks || { symbols: [] };
+  CFG.stocks = CFG.stocks || { color_scheme: "cn", symbols: [] };
+  CFG.stocks.color_scheme = CFG.stocks.color_scheme === "us" ? "us" : "cn";
   CFG.stocks.symbols = CFG.stocks.symbols || [];
   CFG.news = CFG.news || { feeds: [], max_items: 20 };
   CFG.news.feeds = CFG.news.feeds || [];
@@ -711,7 +797,19 @@ function init() {
   setInterval(tickClock, 1000);
   loadMeta();
   refreshAll();
-  $("#reload").onclick = async () => { await fetch("/api/reload").catch(() => {}); loadMeta(); refreshAll(); };
+  $("#reload").onclick = async () => { await reloadBackendConfig(); loadMeta(); refreshAll(); };
+  if (tauriInvoke()) {
+    initDesktopChrome();
+    document.addEventListener("click", (e) => {
+      const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      if (/^(https?:|mailto:)/i.test(href)) {
+        e.preventDefault();
+        tauriInvoke()("open_external", { url: href }).catch(() => {});
+      }
+    });
+  }
   $("#settings").onclick = openSettings;
   $("#news-expand").onclick = showAllNews;
   $("#svc-expand").onclick = showAllServices;
