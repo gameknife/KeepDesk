@@ -242,6 +242,10 @@ impl ConfigStore {
         Ok(())
     }
 
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
     pub fn get(&self) -> Config {
         self.cfg.read().expect("config lock poisoned").clone()
     }

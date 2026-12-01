@@ -1,9 +1,14 @@
 mod config;
 mod sources;
+mod sync;
 
 use config::{Config, ConfigStore, Project, Service};
+use keep_tauri_core::opener::open_external_url;
+use keep_tauri_core::portable::resolve_executable_anchor_dir;
+use keep_tauri_core::window::{build_suite_main_window, SuiteWindowOptions};
 use serde_json::{json, Value};
 use sources::{NewsItem, Sources, StockQuote};
+use sync::KeepDeskSyncState;
 use tauri::{Manager, State};
 
 #[tauri::command]
@@ -79,17 +84,7 @@ fn save_config(
 
 #[tauri::command]
 fn open_external(url: String) -> Result<(), String> {
-    let parsed = url::Url::parse(&url).map_err(|e| format!("invalid url: {e}"))?;
-    match parsed.scheme() {
-        "http" | "https" | "mailto" => {
-            #[cfg(not(any(target_os = "android", target_os = "ios")))]
-            {
-                open::that(parsed.as_str()).map_err(|e| format!("failed to open link: {e}"))?;
-            }
-            Ok(())
-        }
-        other => Err(format!("unsupported url scheme: {other}")),
-    }
+    open_external_url(&url)
 }
 
 #[tauri::command]
@@ -119,36 +114,38 @@ fn win_close(window: tauri::WebviewWindow) -> Result<(), String> {
     window.close().map_err(|e| e.to_string())
 }
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
-            #[cfg(desktop)]
-            let root = std::env::current_exe()?
-                .parent()
-                .ok_or_else(|| anyhow::anyhow!("executable has no parent directory"))?
-                .to_owned();
-            #[cfg(mobile)]
-            let root = app.path().app_data_dir()?;
+            let root = resolve_executable_anchor_dir()
+                .ok_or_else(|| anyhow::anyhow!("executable has no parent directory"))?;
 
-            let store = ConfigStore::open(root.join("config.json"))?;
+            let config_path = root.join("config.json");
+            let store = ConfigStore::open(config_path.clone())?;
             let title = {
                 let t = store.get().title;
                 if t.trim().is_empty() {
-                    "Personal Dashboard".to_string()
+                    "知序 KeepDesk".to_string()
                 } else {
                     t
                 }
             };
+
+            app.manage(KeepDeskSyncState {
+                sync_dir: root.join(".private").join("keepdesk-sync"),
+                config_path: store.path().to_path_buf(),
+            });
             app.manage(store);
             app.manage(Sources::new()?);
 
-            let window =
-                tauri::WebviewWindowBuilder::from_config(app, &app.config().app.windows[0])?
-                    .title(title);
-            #[cfg(windows)]
-            let window = window.data_directory(root.join(".private/webview"));
-            window.build()?;
+            build_suite_main_window(
+                app,
+                SuiteWindowOptions {
+                    title: Some(title),
+                    webview_root: Some(root),
+                    extra_init_script: None,
+                },
+            )?;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -164,8 +161,18 @@ pub fn run() {
             win_start_drag,
             win_minimize,
             win_toggle_maximize,
-            win_close
+            win_close,
+            sync::sync_setup_create,
+            sync::sync_share_code_generate,
+            sync::sync_share_code_parse,
+            sync::sync_setup_link,
+            sync::sync_test_connection,
+            sync::sync_status,
+            sync::sync_poll_remote_update,
+            sync::sync_reconcile,
+            sync::sync_resolve_conflict,
+            sync::sync_set_auto_policy
         ])
         .run(tauri::generate_context!())
-        .expect("PersonalDashboard startup failed");
+        .expect("KeepDesk startup failed");
 }

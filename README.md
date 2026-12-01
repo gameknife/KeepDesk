@@ -1,110 +1,121 @@
-# Personal Dashboard
+# 知序 · KeepDesk
 
-随时打开的个人信息聚合台。支持编译成 **Windows 单文件绿色桌面应用 (`PersonalDashboard.exe`)**（基于 Tauri 2 + 系统 WebView2，双击即用、随身携带），同时保留原有的 Go 网页服务与 Docker 部署方式。
+随时打开、一屏总览的个人桌面工作台原生应用，隶属于 **知系 · Keep Suite** 产品家族，共享 [keep-suite-kit](https://github.com/gameknife/keep-suite-kit) 视觉规范、品牌固化资产、无边框窗口壳层与端到端加密 COS 同步引擎。
 
-## 桌面绿色版（推荐）
+> 已完全移除旧版 Go Web 服务与 Docker 部署模式，统一为纯本地原生 Tauri 2 桌面应用（无移动端）。
 
-Windows 10/11 x64 可直接双击根目录的 **`PersonalDashboard.exe`** 启动，无需打开浏览器或终端，关闭窗口即退出。应用使用系统内置的 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+## 界面预览（玉瓷浅色 · 极光蓝调）
 
-- **开箱即用**：把 `PersonalDashboard.exe` 复制到任意可写空目录双击，首次运行会自动用内置模板生成 `config.json`。
-- **随身携带**：把 `PersonalDashboard.exe` 和同目录的 `config.json` 一起拷贝到 U 盘或新电脑，所有项目、入口、股票与 RSS 订阅原样保留；分发给他人只需单个 `PersonalDashboard.exe`。
-- **本地数据**：配置保存在 EXE 同目录的 `config.json`（含自动备份 `config.json.bak`），WebView2 缓存保存在 `.private/webview/`。点击服务入口、新闻和项目链接会自动用系统默认浏览器打开。
+![知序 KeepDesk 桌面端浅色界面](docs/screenshots/keepdesk-desktop-light.png)
 
-### 构建 Windows 绿色版
+> 以上预览使用示例数据，保留零侧栏一屏三列 Bento 总览布局，支持在 **玉瓷浅色 / 曜石深色** 与 4 套共享色板间自由切换。
 
-需要安装 Rust stable（MSVC x64）、Visual Studio C++ 构建工具和 Windows SDK。在项目根目录执行：
+## 产品规格
+
+| 属性 | 说明 |
+| :--- | :--- |
+| **产品名** | 知序 · `KeepDesk` |
+| **Bundle ID** | `com.gameknife.keepdesk` |
+| **技术栈** | Tauri 2 + React 19 + TypeScript 5.8 + Vite 7 + Rust |
+| **默认主题** | 极光蓝调（`cobalt`），支持 玉瓷浅色 / 曜石深色 × 4 套共享色板切换 |
+| **目标平台** | Windows / macOS / Linux 纯桌面原生 App（不支持移动端） |
+| **核心存储** | `config.json`（含自动备份 `config.json.bak`） |
+| **COS 同步通道** | `keepdesk-sync/{workspace_id}` · 分享码前缀 `kdsksync1_` · 快照 `.kdsksnap` |
+
+---
+
+## 核心能力
+
+坚持 **零侧栏、一屏三列 Bento 总览排版**，高频信息一目了然，次级操作全部收进自适应 `FocusSheet` 抽屉：
+
+- **项目进度**：展示本地项目进度、状态、待办与里程碑；配置 `repo` 字段后自动拉取 GitHub 最近提交、Issues 与 Stars。点击卡片展开详情抽屉，可直接勾选/新增待办与里程碑。
+- **服务入口**：常用本地与云端服务的分组快捷入口，使用离线 `lucide-react` 图标（零外部 CDN 依赖），支持按关键词筛选与全屏启动台（`LaunchpadSheet`）。
+- **投资行情**：通过 Yahoo Finance 实时抓取股票、指数与加密货币报价，后台内置短期缓存并支持手动一键刷新。
+- **最新消息**：并行拉取并合并解析关注的 RSS / Atom 订阅源，支持在阅读抽屉内按时间浏览并用系统默认浏览器打开原文。
+- **顶部极简外壳**：34px 留空悬浮标题栏 + `@3x` 静态固化品牌字标 + 同步/刷新/主题/隐私/设置统一工具簇。
+
+---
+
+## 本地数据与安全隐私
+
+- **便携绿色运行**：Windows 10/11 x64 双击 `KeepDesk.exe` 即用（依赖系统内置 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)）。放入任意可写空目录首次启动时，自动从内置 `config.example.json` 模板初始化 `config.json`。
+- **数据路径**：
+  - 工作台配置：EXE 同目录 `config.json`（写入前自动维护备份 `config.json.bak`，异常损坏时自动回退恢复）。
+  - 同步配置与状态：EXE 同目录 `.private/sync/`。
+  - WebView2 隔离缓存：EXE 同目录 `.private/webview/`。
+- **安全边界**：开启严格 CSP，所有外链经安全协议校验后调用系统默认浏览器打开；`config.json` 与 `.private/` 已加入 `.gitignore`。
+
+---
+
+## 多端 COS 端到端加密同步
+
+基于共享 crate `keep-sync-cos` 在多台桌面设备间同步工作台配置：
+
+- **端到端加密**：使用 `Argon2id`（按 `keepdesk-sync-key::{workspace_id}` 派生密钥）+ `XChaCha20-Poly1305` 加密快照 + `BLAKE3` 完整性校验。
+- **独立通道隔离**：使用独立 `keepdesk-sync` 通道与 `kdsksync1_` 分享码，与知衡、知律完全隔离。
+- **结构化 JSON 合并**：双端并发修改时自动合并 `projects`（含待办/里程碑）、`services`、`investments.stocks` 与 `news.feeds`，避免配置互相覆盖；内置进程内同步锁与脏锁自愈。
+
+---
+
+## 开发、校验与构建
+
+### 前置依赖
+
+- Node.js 20+、Rust stable（MSVC x64 / macOS / Linux 工具链）
+- 同级目录需检出共享套件仓库 [keep-suite-kit](https://github.com/gameknife/keep-suite-kit)：
+
+```bash
+# 目录结构示例
+# parent/
+# ├── keep-suite-kit/
+# └── personal-dashboard/
+git clone https://github.com/gameknife/keep-suite-kit.git ../keep-suite-kit
+cd ../keep-suite-kit && npm install && npm run build
+```
+
+### 本地开发与测试
+
+```bash
+npm install
+
+# 前端构建检查
+npm run build
+
+# 启动桌面开发模式
+npx tauri dev
+
+# Rust 单元测试（含配置备份恢复与 JSON 同步合并）
+npm run test:rust
+```
+
+### 构建 Windows 单文件便携版
 
 ```powershell
 .\scripts\build-app.ps1
 ```
 
-产物为根目录的 `PersonalDashboard.exe`。
+产物输出为根目录的 `KeepDesk.exe`（已开启 `custom-protocol` 内嵌前端资源）。
 
-## 四大板块
+---
 
-- **项目进度**（重点）— 手填进度 / 状态 / 待办 / 里程碑；填上 `repo` 字段还会实时拉 GitHub 的最近提交、Issues、Stars。点卡片看详情（纯黑背景），支持直接勾选/编辑待办与里程碑。
-- **服务入口**（重点）— 常用服务的快捷入口，按分类分组，支持搜索与全屏启动台。
-- **投资行情** — 股票/指数/加密走 Yahoo Finance 实时行情（免费、无需 key）。
-- **最新消息** — 你关注的 RSS/Atom 源，后台实时抓取、合并、按时间排序。
+## 配置结构（`config.json`）
 
-视觉：总览页是流动渐变背景（内置多套配色，夜间自动切换深色系）；详情页是纯黑背景，专注看文字。
+可通过应用内「设置」直接编辑并热保存，也可直接编辑同目录 `config.json`：
 
-## 网页 / Go 服务模式（可选）
+- `title` / `subtitle`：工作台标题与副标题。
+- `github_token`：可选，填入 GitHub PAT 可提高仓库 API 速率限制并访问私有仓库。
+- `projects[]`：`name`、`description`、`progress`（0–100）、`status`、`repo`（`"owner/name"`）、`url`、`todos[{text, done}]`、`milestones[{label, done}]`。
+- `services[]`：`name`、`url`、`description`、`category`、`icon`。
+- `investments.stocks[]`：Yahoo Finance 标的列表（如 `AAPL`、`^GSPC`、`BTC-USD`）。
+- `news.feeds[]`：RSS / Atom 订阅源（`name`、`url`）与 `max_items`。
 
-仍可用 Go 1.21+ 运行原有网页版：
+---
 
-```bash
-cd personal-dashboard
-go run .
-```
+## 知系 · Keep Suite 产品家族
 
-然后浏览器打开 http://localhost:8787
-
-编译成单个可执行文件（之后双击或命令行直接运行，不再需要 Go）：
-
-```bash
-# Windows
-go build -o personal-dashboard.exe .
-# macOS / Linux
-go build -o personal-dashboard .
-```
-
-自定义端口：`go run . -addr :9000`
-
-## 配置
-
-所有内容在 `config.json` 里编辑（首次从 `config.example.json` 复制而来）。改完点页面右上角的 ↻ 即可热重载，无需重启。
-
-字段说明：
-
-- `title` / `subtitle` — 顶栏标题。
-- `github_token` — 可选。填上 GitHub Personal Access Token 可提高拉取频率上限（私有仓库必填）。留空也能用公开仓库。
-- `projects[]` — `name`、`description`、`progress`(0-100)、`status`、`repo`("owner/name"，可选，填了就拉实时数据)、`url`、`todos[{text,done}]`、`milestones[{label,done}]`。
-- `services[]` — `name`、`url`、`description`、`category`、`icon`(emoji)。
-- `investments.holdings[]` — `type` 为 `"crypto"`（填 `coingecko_id` 走实时行情）或 `"manual"`（填 `price` 手动价格）；`amount` 持仓量，`cost_basis` 每单位成本。CoinGecko ID 见 https://api.coingecko.com/api/v3/coins/list 。
-- `news.feeds[]` — `name` + RSS/Atom `url`；`max_items` 控制总条数。
-
-> `config.json` 已加入 `.gitignore`（可能含 token / 私人持仓），提交到 git 时不会带上。
-
-## 数据刷新
-
-页面每 5 分钟自动刷新一次实时数据，也可随时点 ↻。后端对 GitHub / CoinGecko / RSS 都有 2–5 分钟缓存，避免频繁打接口。
-
-## 页面内设置与背景
-
-右上角三个按钮：
-
-- 🎨 换背景配色 — 内置多套 OpenAI 风格的流动渐变（蔚蓝 / 珊瑚 / 青碧 / 天青 / 霞紫 / 暮粉 / 翠绿 / 暖阳 / 靛蓝）。每次打开页面随机一套，点按钮随机切到下一套。想加配色就改 `web/app.js` 里的 `PALETTES`。
-- ⚙ 设置 — 直接在页面上配置所有数据源（基本信息、项目、服务入口、投资持仓、新闻源），保存后写回 `config.json` 并立即生效，无需手动改文件或重启。
-- ↻ 刷新 — 重新拉取全部实时数据。
-
-## Docker 部署
-
-镜像为多阶段构建，最终是一个 Alpine + 静态二进制（含 ca-certificates，HTTPS 行情/新闻可用）。前端和配置模板都已 `go:embed` 进二进制。
-
-### 配置：模板 vs 实际
-
-- `config.example.json` —— **模板**，随代码提交，也被嵌进二进制。
-- `config.json` —— **实际配置**，由程序读写（页面保存即写这里），已在 `.gitignore`，不提交。
-- 容器里实际配置放在挂载卷 `/data/config.json`。**首次启动若该文件不存在，程序自动用内置模板生成一份**，因此空目录即可直接运行；之后在页面里改或直接编辑 `./data/config.json` 都会持久化（含自动备份 `config.json.bak`）。
-
-### docker compose（推荐）
-
-```bash
-docker compose up -d --build
-```
-
-打开 http://服务器IP:8787 。配置持久化在宿主机 `./data/` 目录。
-
-### 纯 docker
-
-```bash
-docker build -t personal-dashboard .
-docker run -d --name personal-dashboard -p 8787:8787 -v "$(pwd)/data:/data" --restart unless-stopped personal-dashboard
-```
-
-### 自定义
-
-- 改端口：映射改成 `-p 9000:8787` 即可（容器内固定 8787）。
-- 想用现成配置：把你的 `config.json` 放进挂载目录 `./data/` 再启动，程序就不会用模板覆盖（只在文件缺失时才生成）。
-- 数据源说明见上文「配置」一节；GitHub Token、股票代码、RSS 源等都在页面 ⚙ 设置里改，或直接编辑 `./data/config.json`。
+| 产品 | 定位 | 默认色板 | 平台 | 仓库 |
+| :--- | :--- | :--- | :--- | :--- |
+| **知序 · KeepDesk** | 一屏个人工作台（项目 / 服务 / 行情 / 资讯） | 极光蓝调 (`cobalt`) | 纯桌面 App | [gameknife/personal-dashboard](https://github.com/gameknife/personal-dashboard) |
+| **知衡 · KeepWise** | 个人资产与财富管理 | 翡翠私行 (`emerald`) | 桌面 + Android | [gameknife/KeepWise](https://github.com/gameknife/KeepWise) |
+| **知律 · KeepPace** | 个人健康手记（Fitbit / Google Health） | 森系苔绿 (`sage`) | 桌面 + Android | [gameknife/PersonalHealth](https://github.com/gameknife/PersonalHealth) |
+| **Keep Suite Kit** | 共享品牌资产、Design Tokens、UI 与 COS 同步引擎 | 4 套共享色板 | 跨工程共享 | [gameknife/keep-suite-kit](https://github.com/gameknife/keep-suite-kit) |

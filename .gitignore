@@ -11,7 +11,10 @@ config.json.tmp
 /personal-dashboard
 /personal-dashboard.exe
 /PersonalDashboard.exe
+/KeepDesk.exe
 *.exe
+/dist/
+/node_modules/
 /out/
 /src-tauri/target/
 
