@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { CosSyncApi, OverlayWindowActions } from "@keep-suite/ui";
+import { listen } from "@tauri-apps/api/event";
+import type { CosSyncApi, OverlayWindowActions, UpdateApi, UpdateInfo, UpdateProgress } from "@keep-suite/ui";
 import type { DeskConfig, DeskMeta, NewsItem, ProjectItem, ServiceItem, StockQuote } from "./types";
 
 export function isTauriRuntime(): boolean {
@@ -36,4 +37,11 @@ export const deskCosSyncApi: CosSyncApi = {
   pollRemoteUpdate: () => invoke("sync_poll_remote_update"),
   resolveConflict: (action) => invoke("sync_resolve_conflict", { req: { action } }),
   setAutoPolicy: (req) => invoke("sync_set_auto_policy", { req }),
+};
+
+export const deskUpdateApi: UpdateApi = {
+  check: () => invoke<UpdateInfo | null>("keep_update_check"),
+  install: () => invoke<void>("keep_update_install"),
+  openNotes: () => invoke<void>("keep_update_open_notes"),
+  onProgress: (cb) => listen<UpdateProgress>("keep-update-progress", (e) => cb(e.payload)),
 };

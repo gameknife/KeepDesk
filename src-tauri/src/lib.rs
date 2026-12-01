@@ -117,6 +117,7 @@ fn win_close(window: tauri::WebviewWindow) -> Result<(), String> {
 pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
+            keep_tauri_core::updater::init(app, "gameknife/KeepDesk");
             let root = resolve_executable_anchor_dir()
                 .ok_or_else(|| anyhow::anyhow!("executable has no parent directory"))?;
 
@@ -149,6 +150,9 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            keep_tauri_core::updater::keep_update_check,
+            keep_tauri_core::updater::keep_update_install,
+            keep_tauri_core::updater::keep_update_open_notes,
             get_meta,
             get_projects,
             get_services,

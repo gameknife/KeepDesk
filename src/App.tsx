@@ -8,8 +8,8 @@ import {
   type ResolvedTheme,
   type SuiteAppearance,
 } from "@keep-suite/tokens";
-import { BrandLockup, OverlayTitlebar, UtilityCluster, useCosSync } from "@keep-suite/ui";
-import { deskApi, deskCosSyncApi, deskWindowActions, isTauriRuntime } from "./api";
+import { BrandLockup, OverlayTitlebar, UpdatePrompt, UtilityCluster, useCosSync } from "@keep-suite/ui";
+import { deskApi, deskCosSyncApi, deskWindowActions, deskUpdateApi, isTauriRuntime } from "./api";
 import { LaunchpadSheet } from "./components/LaunchpadSheet";
 import { NewsSheet } from "./components/NewsSheet";
 import { ProjectDetailSheet } from "./components/ProjectDetailSheet";
@@ -227,6 +227,7 @@ export function App() {
     <div className="desk-shell">
       {/* 34px Completely Blank Floating Transparent Overlay Titlebar */}
       {isTauriRuntime() && <OverlayTitlebar actions={deskWindowActions} />}
+      {isTauriRuntime() && <UpdatePrompt api={deskUpdateApi} appName="知序" />}
 
       <div className="desk-container">
         {/* Top Row: Spacious Top-Left Baked Brand Lockup + Greeting | Live Clock + Unified Utility Capsule */}
