@@ -1,6 +1,8 @@
 export interface I18nContent {
   meta: {
     appId: 'keeppace' | 'keepwise' | 'keepdesk'
+    /** used for release asset names, e.g. KeepWise-windows-x64.exe */
+    appName: string
     repoUrl: string
     releasesUrl: string
     /** true once a downloadable build is published on GitHub Releases */
@@ -51,11 +53,14 @@ export interface I18nContent {
   getApp: {
     title: string
     desc: string
-    download: string
+    downloadWin: string
+    downloadWinSub: string
+    downloadMac: string
+    downloadMacSub: string
+    allReleases: string
     guide: string
     guideHref: string
     source: string
-    platforms: string[]
     note: string
     noteNoRelease: string
   }
@@ -70,9 +75,10 @@ export interface I18nContent {
 export const zhCN: I18nContent = {
   meta: {
     appId: 'keepdesk',
+    appName: 'KeepDesk',
     repoUrl: 'https://github.com/gameknife/KeepDesk',
     releasesUrl: 'https://github.com/gameknife/KeepDesk/releases',
-    hasRelease: false
+    hasRelease: true
   },
   hero: {
     eyebrow: '知序 · KeepDesk',
@@ -163,13 +169,16 @@ export const zhCN: I18nContent = {
   },
   getApp: {
     title: '给你的每一天一个井然有序的开始',
-    desc: '支持 Windows、macOS 和 Linux。第一次打开会自动生成一份示例配置，照着改成你自己的项目和网站就行。',
-    download: '下载最新版本',
+    desc: 'Windows 版是一个免安装的单文件，放进任意文件夹就能用；macOS 版同时支持 Apple 芯片和 Intel 芯片。第一次打开会自动生成一份示例配置。',
+    downloadWin: '下载 Windows 版',
+    downloadWinSub: 'Windows 10 / 11 · 免安装',
+    downloadMac: '下载 macOS 版',
+    downloadMacSub: 'macOS 11+ · Apple 芯片与 Intel',
+    allReleases: '全部版本与更新说明',
     guide: '安装指南',
     guideHref: '/docs/getting-started',
     source: '在 GitHub 上查看',
-    platforms: ['Windows 免安装版', 'macOS', 'Linux'],
-    note: '免费、开源。',
+    note: '免费、开源。macOS 版首次打开时，请在「访达」里右键点按应用并选择「打开」。',
     noteNoRelease: '安装包正在准备中，目前可以按安装指南从源码构建。免费、开源。'
   },
   family: {
@@ -183,9 +192,10 @@ export const zhCN: I18nContent = {
 export const enUS: I18nContent = {
   meta: {
     appId: 'keepdesk',
+    appName: 'KeepDesk',
     repoUrl: 'https://github.com/gameknife/KeepDesk',
     releasesUrl: 'https://github.com/gameknife/KeepDesk/releases',
-    hasRelease: false
+    hasRelease: true
   },
   hero: {
     eyebrow: 'KeepDesk',
@@ -276,13 +286,16 @@ export const enUS: I18nContent = {
   },
   getApp: {
     title: 'Give every day an orderly start',
-    desc: 'Available for Windows, macOS and Linux. The first launch creates a sample setup — swap in your own projects and sites and you’re done.',
-    download: 'Download latest release',
+    desc: 'On Windows it is a single portable file that runs from any folder. The Mac version runs natively on both Apple silicon and Intel. The first launch creates a sample setup for you.',
+    downloadWin: 'Download for Windows',
+    downloadWinSub: 'Windows 10 / 11 · portable',
+    downloadMac: 'Download for macOS',
+    downloadMacSub: 'macOS 11+ · Apple silicon & Intel',
+    allReleases: 'All releases & notes',
     guide: 'Installation guide',
     guideHref: '/en/docs/getting-started',
     source: 'View on GitHub',
-    platforms: ['Windows portable', 'macOS', 'Linux'],
-    note: 'Free and open source.',
+    note: 'Free and open source. On first launch on macOS, right-click the app in Finder and choose Open.',
     noteNoRelease: 'Installers are on the way. For now, follow the installation guide to build from source. Free and open source.'
   },
   family: {
