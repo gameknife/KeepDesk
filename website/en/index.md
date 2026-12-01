@@ -1,6 +1,6 @@
 ---
 layout: page
-title: KeepDesk — One-Screen Personal Desktop Hub
+title: KeepDesk — Everything You Care About Today, on One Screen
 ---
 
 <HomePage />

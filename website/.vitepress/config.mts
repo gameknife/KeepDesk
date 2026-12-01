@@ -5,15 +5,15 @@ const base = process.env.GITHUB_PAGES ? '/KeepDesk/' : '/'
 export default defineConfig({
   base,
   title: '知序 · KeepDesk',
-  description: '井然有序 · 每日序章。随时打开、一屏总览的个人桌面工作台原生应用',
+  description: '井然有序，每日序章。开机第一眼，今天要关心的事都在这一屏。',
   srcExclude: ['README.md'],
   ignoreDeadLinks: true,
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: `${base}brand/appicon_keepdesk.png` }],
     ['meta', { name: 'theme-color', content: '#4f46e5' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: '知序 · KeepDesk — 一屏总览的个人桌面工作台原生应用' }],
-    ['meta', { property: 'og:description', content: '零侧栏一屏三列 Bento 总览：项目进度与 GitHub 联动、离线服务启动台、Yahoo Finance 实时行情、RSS 订阅与端到端加密 COS 同步。' }],
+    ['meta', { property: 'og:title', content: '知序 · KeepDesk — 开机第一眼，今天要关心的事都在这一屏' }],
+    ['meta', { property: 'og:description', content: '项目进度、常用网站与服务、自选行情和订阅资讯，整理在同一个窗口里。' }],
     ['meta', { property: 'og:image', content: 'https://gameknife.github.io/KeepDesk/screenshots/keepdesk-desktop-light.png' }],
   ],
 
@@ -23,13 +23,11 @@ export default defineConfig({
       lang: 'zh-CN',
       themeConfig: {
         nav: [
-          { text: '首页', link: '/' },
-          { text: '核心能力', link: '/#features' },
-          { text: '界面体验', link: '/#showcase' },
-          { text: '隐私与规格', link: '/#specs' },
-          { text: '快速开始', link: '/#quickstart' },
+          { text: '功能', link: '/#features' },
+          { text: '隐私', link: '/#privacy' },
+          { text: '下载', link: '/#download' },
           {
-            text: '文档手册',
+            text: '文档',
             items: [
               { text: '文档总览', link: '/docs/' },
               { text: '安装与构建指南', link: '/docs/getting-started' },
@@ -59,7 +57,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: '本地优先个人桌面工作台 · 知系 Keep Suite 产品家族成员',
+          message: '知序 KeepDesk · 知系 Keep Suite',
           copyright: 'Copyright © 2026 gameknife / KeepDesk'
         }
       }
@@ -70,13 +68,11 @@ export default defineConfig({
       link: '/en/',
       themeConfig: {
         nav: [
-          { text: 'Home', link: '/en/' },
           { text: 'Features', link: '/en/#features' },
-          { text: 'Showcase', link: '/en/#showcase' },
-          { text: 'Privacy & Specs', link: '/en/#specs' },
-          { text: 'Quick Start', link: '/en/#quickstart' },
+          { text: 'Privacy', link: '/en/#privacy' },
+          { text: 'Download', link: '/en/#download' },
           {
-            text: 'Documentation',
+            text: 'Docs',
             items: [
               { text: 'Docs Overview', link: '/en/docs/' },
               { text: 'Installation & Build', link: '/en/docs/getting-started' },
@@ -106,7 +102,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Local-First Personal Desktop Hub · Part of the Keep Suite Family',
+          message: 'KeepDesk · Part of the Keep Suite',
           copyright: 'Copyright © 2026 gameknife / KeepDesk'
         }
       }
