@@ -297,7 +297,7 @@ async fn gh_get<T: for<'de> Deserialize<'de>>(
     let mut req = http
         .get(url)
         .header("Accept", "application/vnd.github+json")
-        .header("User-Agent", "personal-dashboard");
+        .header("User-Agent", "KeepDesk");
     if !token.is_empty() {
         req = req.header("Authorization", format!("Bearer {token}"));
     }
@@ -450,7 +450,7 @@ async fn yahoo_chart(yahoo: &Client, host: &str, symbol: &str) -> std::result::R
 async fn fetch_and_parse_feed(http: &Client, feed: &Feed) -> Vec<NewsItem> {
     let resp = match http
         .get(&feed.url)
-        .header("User-Agent", "personal-dashboard")
+        .header("User-Agent", "KeepDesk")
         .send()
         .await
     {
