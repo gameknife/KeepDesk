@@ -8,7 +8,15 @@ import {
   type ResolvedTheme,
   type SuiteAppearance,
 } from "@keep-suite/tokens";
-import { BrandLockup, OverlayTitlebar, UpdatePrompt, UtilityCluster, useCosSync } from "@keep-suite/ui";
+import {
+  BrandLockup,
+  chineseDateLabel,
+  CoverPlate,
+  OverlayTitlebar,
+  UpdatePrompt,
+  UtilityCluster,
+  useCosSync,
+} from "@keep-suite/ui";
 import { deskApi, deskCosSyncApi, deskWindowActions, deskUpdateApi, isTauriRuntime } from "./api";
 import { LaunchpadSheet } from "./components/LaunchpadSheet";
 import { NewsSheet } from "./components/NewsSheet";
@@ -230,50 +238,49 @@ export function App() {
       {isTauriRuntime() && <UpdatePrompt api={deskUpdateApi} appName="知序" />}
 
       <div className="desk-container">
-        {/* Top Row: Spacious Top-Left Baked Brand Lockup + Greeting | Live Clock + Unified Utility Capsule */}
-        <header className="desk-header">
-          <div className="desk-header-left">
-            <BrandLockup appId="keepdesk" theme={resolvedTheme} iconSize={40} wordmarkHeight={42} />
-            <div className="desk-header-divider" />
-            <div>
-              <div className="desk-greeting-title">{greeting}</div>
-              <div className="desk-greeting-sub">
-                {meta.subtitle || "井然有序 · 项目、入口、行情与资讯一屏尽览"}
+        {/* Cover plate header: brand lockup + greeting in serif | live clock + utility capsule */}
+        <CoverPlate
+          className="desk-cover"
+          aria-label="今日概览"
+          lead={
+            <>
+              <BrandLockup appId="keepdesk" theme={resolvedTheme} iconSize={40} wordmarkHeight={42} />
+              <div className="desk-header-divider" />
+            </>
+          }
+          eyebrow={chineseDateLabel(now)}
+          title={greeting}
+          sub={meta.subtitle || "井然有序 · 项目、入口、行情与资讯一屏尽览"}
+          actions={
+            <>
+              <time className="desk-clock" dateTime={`${dateStr}T${timeStr}`} title={`${dateStr} ${days[now.getDay()]}`}>
+                <span className="desk-clock-time ks-figure">{timeStr.slice(0, 5)}</span>
+                <span className="desk-clock-sec ks-tnum">{timeStr.slice(6)}</span>
+              </time>
+
+              <div className="desk-utility-capsule">
+                <UtilityCluster
+                  syncState={cosSync.indicatorState}
+                  syncTitle={cosSync.indicatorTitle}
+                  onSyncClick={cosSync.handleQuickIndicatorClick}
+                  theme={resolvedTheme}
+                  onToggleTheme={() =>
+                    setAppearance((prev) => ({
+                      ...prev,
+                      themeMode: resolvedTheme === "dark" ? "light" : "dark",
+                    }))
+                  }
+                  privacyMasked={privacyMasked}
+                  onTogglePrivacy={() => setPrivacyMasked((v) => !v)}
+                  onOpenSettings={() => {
+                    setSettingsInitCat("display");
+                    setSettingsOpen(true);
+                  }}
+                />
               </div>
-            </div>
-          </div>
-
-          <div className="desk-header-right">
-            <div className="desk-glass-pill desk-clock ks-mono">
-              <span>{dateStr}</span>
-              <span className="desk-clock-sep">·</span>
-              <span>{days[now.getDay()]}</span>
-              <span className="desk-clock-sep">·</span>
-              <span className="desk-clock-time">{timeStr}</span>
-            </div>
-
-            <div className="desk-glass-pill desk-utility-capsule">
-              <UtilityCluster
-                syncState={cosSync.indicatorState}
-                syncTitle={cosSync.indicatorTitle}
-                onSyncClick={cosSync.handleQuickIndicatorClick}
-                theme={resolvedTheme}
-                onToggleTheme={() =>
-                  setAppearance((prev) => ({
-                    ...prev,
-                    themeMode: resolvedTheme === "dark" ? "light" : "dark",
-                  }))
-                }
-                privacyMasked={privacyMasked}
-                onTogglePrivacy={() => setPrivacyMasked((v) => !v)}
-                onOpenSettings={() => {
-                  setSettingsInitCat("display");
-                  setSettingsOpen(true);
-                }}
-              />
-            </div>
-          </div>
-        </header>
+            </>
+          }
+        />
 
         {/* Signature Zero-Sidebar 1-Screen 3-Column Bento Grid */}
         <main className="desk-bento">

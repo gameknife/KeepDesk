@@ -58,7 +58,7 @@ export function SettingsModal({
     <FocusSheet open={open} onClose={onClose} variant="modal" maxWidth={780}>
       <div className="settings-modal-head">
         <div>
-          <div className="ks-sync-title" style={{ fontSize: 15 }}>偏好设置 · 知序 KeepDesk</div>
+          <div className="ks-sync-title ks-serif" style={{ fontSize: 17 }}>偏好设置 · 知序 KeepDesk</div>
           <div className="ks-sync-muted">知系全套件共享主题系统、独立 COS 同步通道与工作台配置</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -82,7 +82,7 @@ export function SettingsModal({
         <aside className="settings-nav">
           {(
             [
-              ["display", "外观与主题", "玉瓷 / 曜石与 4 套色板"],
+              ["display", "外观与主题", "纸白 / 夜色与 4 套色板"],
               ["sync", "COS 云同步", "keepdesk-sync 多机同步"],
               ["general", "常规与 GitHub", "问候名、Token 与涨跌色"],
               ["projects", "活跃项目", "项目列表与仓库地址"],
@@ -96,8 +96,8 @@ export function SettingsModal({
               className={`settings-nav-btn ${cat === key ? "is-active" : ""}`}
               onClick={() => setCat(key)}
             >
-              <div style={{ fontSize: 12.5, fontWeight: 650 }}>{title}</div>
-              <div style={{ fontSize: 10.5, opacity: 0.72, marginTop: 1 }}>{sub}</div>
+              <div style={{ fontSize: 13.5, fontWeight: 600 }}>{title}</div>
+              <div style={{ fontSize: 11.5, opacity: 0.72, marginTop: 2 }}>{sub}</div>
             </button>
           ))}
         </aside>
@@ -110,8 +110,8 @@ export function SettingsModal({
                 <div className="ks-seg">
                   {(
                     [
-                      ["light", "浅色 · 玉瓷"],
-                      ["dark", "深色 · 曜石"],
+                      ["light", "浅色 · 纸白"],
+                      ["dark", "深色 · 夜色"],
                       ["system", "跟随系统"],
                     ] as Array<[ThemeMode, string]>
                   ).map(([mode, label]) => (
@@ -139,7 +139,7 @@ export function SettingsModal({
                     >
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                         <span style={{ width: 13, height: 13, borderRadius: 999, background: p.swatch }} />
-                        <span style={{ fontSize: 12.5, fontWeight: 700 }}>{p.label}</span>
+                        <span style={{ fontSize: 13.5, fontWeight: 600 }}>{p.label}</span>
                       </div>
                       <div style={{ fontSize: 11, color: "var(--ks-muted)" }}>{p.description}</div>
                     </button>

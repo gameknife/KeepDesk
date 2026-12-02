@@ -13,6 +13,7 @@ body,
   width: 100%;
   overflow: hidden;
   font-family: var(--ks-font-sans);
+  font-size: 13.5px;
   color: var(--ks-text);
   background-color: var(--ks-canvas);
   -webkit-font-smoothing: antialiased;
@@ -37,83 +38,93 @@ body,
   max-width: 1380px;
   width: 100%;
   margin: 0 auto;
-  padding: 38px 28px 22px;
+  padding: 40px 28px 24px;
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Cover plate header: brand + greeting | clock + utility capsule ── */
+.desk-cover {
+  flex-shrink: 0;
+  min-height: 0;
+  padding: 18px 26px 18px 22px;
+  align-items: center;
   gap: 18px;
 }
 
-/* ── Top Brand + Clock + Utility Capsule ── */
-.desk-header {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+/* Controls live on the right, so the fern grows just left of the clock. */
+.desk-cover .ks-cover-fern {
+  right: 340px;
 }
 
-.desk-header-left {
-  display: flex;
-  align-items: center;
+.desk-cover .ks-cover-twig {
+  left: 48%;
+}
+
+.desk-cover .ks-cover-lead {
+  gap: 18px;
+  margin-right: 2px;
+}
+
+.desk-cover .ks-cover-title {
+  margin-top: 8px;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.desk-cover .ks-cover-sub {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.desk-cover .ks-cover-actions {
   gap: 16px;
-  min-width: 0;
 }
 
 .desk-header-divider {
   width: 1px;
-  height: 28px;
+  height: 44px;
   background: var(--ks-border);
   flex-shrink: 0;
 }
 
-.desk-greeting-title {
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.25;
-  color: var(--ks-text);
-}
-
-.desk-greeting-sub {
-  font-size: 11.5px;
-  color: var(--ks-muted);
-  margin-top: 2px;
-}
-
-.desk-header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.desk-glass-pill {
-  background: var(--ks-surface-glass);
-  border: 1px solid var(--ks-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 12px;
-}
-
 .desk-clock {
-  padding: 6px 12px;
-  font-size: 12px;
-  color: var(--ks-text-2);
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.desk-clock-sep {
-  opacity: 0.4;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ks-text);
 }
 
 .desk-clock-time {
-  color: var(--ks-text);
-  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.desk-clock-sec {
+  width: 2ch;
+  font-size: 14px;
+  color: var(--ks-muted);
 }
 
 .desk-utility-capsule {
   padding: 2px 5px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ks-surface) 70%, transparent);
+}
+
+@media (max-width: 1180px) {
+  .desk-cover .ks-cover-sub,
+  .desk-cover .ks-cover-twig {
+    display: none;
+  }
+
+  .desk-cover .ks-cover-fern {
+    right: 300px;
+  }
 }
 
 /* ── Signature One-Glance 3-Col Bento Grid (NO SIDEBAR) ── */
@@ -130,18 +141,18 @@ body,
   .desk-bento {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
+    /* stacked cards keep their content height and the column scrolls */
+    grid-auto-rows: max-content;
     overflow-y: auto;
   }
 }
 
 .desk-card {
-  background: var(--ks-surface-glass);
-  border: 1px solid var(--ks-border);
+  background: var(--ks-surface);
+  border: 1px solid var(--ks-hairline);
   border-radius: var(--ks-r-card);
   box-shadow: var(--ks-shadow-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 16px 18px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -164,25 +175,29 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .desk-card-title {
   margin: 0;
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--ks-font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--ks-text);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .desk-count-pill {
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 8px;
+  font-family: var(--ks-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: var(--ks-accent-soft);
+  background: var(--ks-plate);
   color: var(--ks-accent-text);
 }
 
@@ -190,14 +205,14 @@ body,
   border: 0;
   background: transparent;
   color: var(--ks-accent-text);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
-  padding: 3px 6px;
-  border-radius: 7px;
+  padding: 4px 8px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   transition: background-color 140ms ease;
 }
 
@@ -216,7 +231,7 @@ body,
   width: 5px;
 }
 .desk-card-body::-webkit-scrollbar-thumb {
-  background: rgba(127, 142, 163, 0.28);
+  background: color-mix(in srgb, var(--ks-muted) 30%, transparent);
   border-radius: 999px;
 }
 
@@ -224,25 +239,25 @@ body,
 .desk-project-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .desk-project-row {
   width: 100%;
   text-align: left;
-  padding: 11px 13px;
+  padding: 13px 15px;
   border-radius: 12px;
-  background: var(--ks-surface-subtle);
-  border: 1px solid var(--ks-hairline);
+  background: var(--ks-sunk);
+  border: 1px solid transparent;
   cursor: pointer;
   color: inherit;
-  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  font: inherit;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .desk-project-row:hover {
   background: var(--ks-surface-hover);
-  border-color: var(--ks-accent-border);
-  transform: translateY(-1px);
+  border-color: var(--ks-hairline);
 }
 
 .desk-project-top {
@@ -253,32 +268,32 @@ body,
 }
 
 .desk-project-name {
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ks-text);
 }
 
 .desk-project-status {
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: var(--ks-accent-soft);
+  background: var(--ks-plate);
   color: var(--ks-accent-text);
 }
 
 .desk-project-desc {
   margin-top: 4px;
-  font-size: 11.5px;
-  color: var(--ks-muted);
+  font-size: 12.5px;
+  color: var(--ks-text-2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .desk-progress-track {
-  margin-top: 8px;
-  height: 5px;
+  margin-top: 10px;
+  height: 4px;
   border-radius: 999px;
   background: var(--ks-border);
   overflow: hidden;
@@ -287,22 +302,22 @@ body,
 .desk-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--ks-cta-bg);
+  background: var(--ks-accent);
   transition: width 240ms ease;
 }
 
 .desk-project-meta {
-  margin-top: 7px;
+  margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 11px;
+  gap: 14px;
+  font-size: 12px;
   color: var(--ks-muted);
 }
 
 .desk-project-meta strong {
   color: var(--ks-text-2);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ── Markets ── */
@@ -311,7 +326,7 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 2px;
+  padding: 10px 2px;
   border-bottom: 1px solid var(--ks-hairline);
 }
 
@@ -320,13 +335,14 @@ body,
 }
 
 .desk-market-name {
-  font-size: 12.5px;
-  font-weight: 650;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--ks-text);
 }
 
 .desk-market-sym {
-  font-size: 10.5px;
+  margin-top: 1px;
+  font-size: 11px;
   color: var(--ks-muted);
 }
 
@@ -335,15 +351,16 @@ body,
 }
 
 .desk-market-price {
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--ks-font-serif);
+  font-size: 16px;
+  font-weight: 400;
   color: var(--ks-text);
 }
 
 .desk-market-delta {
-  font-size: 11px;
-  font-weight: 650;
-  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 2px;
 }
 
 .desk-up-cn {
@@ -361,7 +378,7 @@ body,
 
 /* ── Services Grid ── */
 .desk-svc-group {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .desk-svc-group:last-child {
@@ -369,46 +386,45 @@ body,
 }
 
 .desk-svc-cat {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   color: var(--ks-muted);
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .desk-svc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 9px;
 }
 
 .desk-svc-tile {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 10px;
-  border-radius: 11px;
-  background: var(--ks-surface-subtle);
-  border: 1px solid var(--ks-hairline);
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ks-sunk);
+  border: 1px solid transparent;
   color: inherit;
+  font: inherit;
   text-decoration: none;
   cursor: pointer;
   text-align: left;
-  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .desk-svc-tile:hover {
   background: var(--ks-surface-hover);
-  border-color: var(--ks-accent-border);
-  transform: translateY(-1px);
+  border-color: var(--ks-hairline);
 }
 
 .desk-svc-ico {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--ks-accent-soft);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--ks-plate);
   color: var(--ks-accent-text);
   display: grid;
   place-items: center;
@@ -420,8 +436,8 @@ body,
 }
 
 .desk-svc-name {
-  font-size: 12px;
-  font-weight: 650;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--ks-text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -429,7 +445,8 @@ body,
 }
 
 .desk-svc-desc {
-  font-size: 10.5px;
+  margin-top: 1px;
+  font-size: 11.5px;
   color: var(--ks-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -441,13 +458,14 @@ body,
   display: block;
   width: 100%;
   text-align: left;
-  padding: 9px 10px;
-  margin-bottom: 6px;
+  padding: 10px 10px;
+  margin-bottom: 4px;
   border-radius: 10px;
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
   color: inherit;
+  font: inherit;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
@@ -457,9 +475,9 @@ body,
 }
 
 .desk-news-title {
-  font-size: 12.5px;
-  font-weight: 550;
-  line-height: 1.4;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--ks-text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -468,7 +486,7 @@ body,
 }
 
 .desk-news-meta {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ks-muted);
   margin-top: 4px;
 }
@@ -476,7 +494,7 @@ body,
 .desk-empty {
   padding: 28px 12px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ks-muted);
 }
 
@@ -491,22 +509,25 @@ body,
 
 .sheet-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 750;
+  font-family: var(--ks-font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   color: var(--ks-text);
 }
 
 .sheet-sub {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  color: var(--ks-muted);
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ks-text-2);
 }
 
 .sheet-card {
   background: var(--ks-surface);
-  border: 1px solid var(--ks-border);
+  border: 1px solid var(--ks-hairline);
   border-radius: 16px;
-  padding: 18px;
+  padding: 20px;
   box-shadow: var(--ks-shadow-card);
 }
 
@@ -551,8 +572,8 @@ body,
 }
 
 .settings-nav-btn.is-active {
-  background: var(--ks-accent-soft);
-  color: var(--ks-accent-text);
+  background: var(--ks-plate);
+  color: var(--ks-text);
 }
 
 .settings-content {
@@ -570,18 +591,19 @@ body,
 }
 
 .palette-card {
-  padding: 11px 12px;
+  padding: 12px 13px;
   border-radius: 12px;
   background: var(--ks-surface);
   border: 1.5px solid var(--ks-border);
   text-align: left;
   cursor: pointer;
   color: inherit;
+  font: inherit;
 }
 
 .palette-card.is-active {
-  border-color: var(--ks-accent);
-  background: var(--ks-accent-soft);
+  border-color: var(--ks-active-border);
+  background: var(--ks-plate);
 }
 
 .desk-toast {
@@ -590,11 +612,11 @@ body,
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
-  padding: 8px 16px;
+  padding: 9px 18px;
   border-radius: 12px;
   background: var(--ks-text);
   color: var(--ks-canvas);
-  font-size: 12px;
-  font-weight: 600;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--ks-shadow-modal);
 }

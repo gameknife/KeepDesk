@@ -73,17 +73,17 @@ export function ProjectDetailSheet({
           <div style={{ display: "flex", gap: 20 }}>
             <div>
               <div className="ks-sync-muted">当前进度</div>
-              <div className="ks-tnum" style={{ fontSize: 22, fontWeight: 750 }}>{progress}%</div>
+              <div className="ks-figure" style={{ fontSize: 28 }}>{progress}%</div>
             </div>
             {project.repo && project.live && (
               <>
                 <div>
                   <div className="ks-sync-muted">Open Issues</div>
-                  <div className="ks-tnum" style={{ fontSize: 22, fontWeight: 750 }}>{project.live.open_issues}</div>
+                  <div className="ks-figure" style={{ fontSize: 28 }}>{project.live.open_issues}</div>
                 </div>
                 <div>
                   <div className="ks-sync-muted">Stars</div>
-                  <div className="ks-tnum" style={{ fontSize: 22, fontWeight: 750 }}>{project.live.stars}</div>
+                  <div className="ks-figure" style={{ fontSize: 28 }}>{project.live.stars}</div>
                 </div>
               </>
             )}
