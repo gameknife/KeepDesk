@@ -16,7 +16,7 @@ KeepDesk 放弃传统侧边导航栏，将最常扫视的四类信息收敛到�
 
 ## 与 keep-suite-kit 的协同
 
-- `@keep-suite/brand`：提供 `@3x` 静态固化品牌字标与桌面应用图标。
+- `@keep-suite/brand`：提供 矢量 SVG 品牌字标与桌面应用图标。
 - `@keep-suite/tokens`：提供玉瓷浅色 / 曜石深色 × 4 套共享色板（KeepDesk 默认 `cobalt` 极光蓝调）。
 - `@keep-suite/ui`：提供 34px `OverlayTitlebar`、`BrandLockup`、`UtilityCluster`、`FocusSheet` 与 `CosSyncPanel`。
 - `keep-tauri-core` & `keep-sync-cos`：提供便携路径解析、安全外链打开与端到端加密同步。

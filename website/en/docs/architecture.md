@@ -16,7 +16,7 @@ KeepDesk omits sidebars so all four high-frequency areas remain visible on one s
 
 ## Shared Keep Suite Kit
 
-- `@keep-suite/brand`: `@3x` baked wordmarks and desktop icons
+- `@keep-suite/brand`: vector SVG wordmarks and desktop icons
 - `@keep-suite/tokens`: Porcelain Light / Obsidian Dark × 4 palettes (default `cobalt`)
 - `@keep-suite/ui`: 34px `OverlayTitlebar`, `BrandLockup`, `UtilityCluster`, `FocusSheet`, and `CosSyncPanel`
 - `keep-tauri-core` & `keep-sync-cos`: Portable path handling, safe external links, and encrypted COS sync
