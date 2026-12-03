@@ -10,7 +10,7 @@ export default defineConfig({
   ignoreDeadLinks: true,
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: `${base}brand/appicon_keepdesk.png` }],
-    ['meta', { name: 'theme-color', content: '#4f46e5' }],
+    ['meta', { name: 'theme-color', content: '#34477e' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: '知序 · KeepDesk — 开机第一眼，今天要关心的事都在这一屏' }],
     ['meta', { property: 'og:description', content: '项目进度、常用网站与服务、自选行情和订阅资讯，整理在同一个窗口里。' }],

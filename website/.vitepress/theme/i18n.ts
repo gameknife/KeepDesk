@@ -1,7 +1,7 @@
 export interface I18nContent {
   meta: {
-    appId: 'keeppace' | 'keepwise' | 'keepdesk'
-    /** used for release asset names, e.g. KeepWise-windows-x64.exe */
+    appId: 'keeppace' | 'keepwise' | 'keepdesk' | 'keepflow'
+    /** used for release asset names, e.g. KeepDesk-windows-x64.exe */
     appName: string
     repoUrl: string
     releasesUrl: string
@@ -83,75 +83,89 @@ export const zhCN: I18nContent = {
   hero: {
     eyebrow: '知序 · KeepDesk',
     title: '井然有序，每日序章。',
-    tagline: '开机第一眼，今天要关心的事都在这一屏',
+    tagline: '开机第一眼，今天要关心的事都在这一屏纸本工作台',
     subtitle:
-      '手上的项目推进到哪了，常用的网站和服务在哪，关注的股票涨了还是跌了，订阅的博客有没有更新——KeepDesk 把它们整理在一个窗口里，不用再开十几个浏览器标签页。',
+      '手上的项目推进到哪了，常用的网站和自建服务在哪，自选行情涨了还是跌了，订阅的博客有没有更新——KeepDesk 用克制的墨蓝纸本 Bento 布局把它们整理在同一个原生窗口里，不用再开十几个浏览器标签页。',
     primaryCta: '获取 KeepDesk',
     secondaryCta: '看看它能做什么',
     platforms: ['Windows', 'macOS', 'Linux'],
     image: '/screenshots/keepdesk-desktop-light.webp',
-    imageAlt: 'KeepDesk 一屏总览：活跃项目、常用入口、自选行情与订阅资讯'
+    imageAlt: 'KeepDesk 森系手记纸本一屏总览：羊齿草扉页时钟、活跃项目、常用入口、自选行情与订阅资讯'
   },
   features: {
     badge: '主要功能',
-    title: '一屏看完，然后开始干活',
-    desc: '没有侧边栏，也没有层层菜单。最常看的东西都摊在第一屏，次要的操作点开再说。',
+    title: '一屏看完，点开即用，然后开始干活',
+    desc: '零侧边栏、零层级菜单。最高频的四类信息全摊在纸本第一屏，项目待办、全屏启动台与完整阅读抽屉随点随开。',
     items: [
       {
         id: 'projects',
-        eyebrow: '活跃项目',
-        title: '每个项目走到哪一步，一眼就知道',
-        desc: '给每个项目一张卡片：进度条、待办完成了几项、最近一次提交是什么时候。关联 GitHub 仓库后，Issues 和 Star 数会自动更新。',
-        points: ['进度、待办、里程碑放在同一张卡片上', '自动读取 GitHub 最近提交、Issues 与 Star', '点开卡片就能勾选或添加待办'],
+        eyebrow: '活跃项目与详情抽屉',
+        title: '每个项目走到哪一步，待办与提交一目了然',
+        desc: '首页给每个活跃项目一张简洁进度条卡片，自动同步 GitHub 最近提交、Issues 与 Star 数。点进专注详情抽屉，就能直接勾选待办、维护里程碑或一键跳转仓库。',
+        points: [
+          '进度条、待办清单与阶段里程碑集中在同一张专注抽屉',
+          '关联 GitHub 仓库自动拉取最近提交时间、Open Issues 与 Star',
+          '勾选待办自动重算项目进度，并热保存与备份至本地配置'
+        ],
         image: '/screenshots/feature-projects.webp',
-        alt: '活跃项目面板：三个项目的进度条、待办与 GitHub 信息',
+        alt: 'KeepDesk 项目详情抽屉：进度条、最近提交、可勾选待办事项与里程碑列表',
         layout: 'split',
         frame: 'window'
       },
       {
         id: 'launchpad',
-        eyebrow: '常用入口',
-        title: '常去的网站和服务，整整齐齐放好',
-        desc: 'GitHub、云存储、家里的 NAS 和监控面板、笔记和日历……按分组摆好，点一下就在浏览器里打开。入口多了，展开全屏启动台搜一下就找到。',
-        points: ['按「开发工具」「自建服务」等分组', '全屏启动台支持关键字筛选', '图标随应用内置，内网断网也显示正常'],
+        eyebrow: '常用入口与全屏启动台',
+        title: '常去的网站和自建服务，按分类秒搜直达',
+        desc: 'GitHub、云存储、家里 NAS、Grafana 监控、笔记和日历按分组摆在首页，一点即用默认浏览器打开。入口多了，展开全屏启动台按分类筛选或关键词秒搜。',
+        points: [
+          '按「开发工具」「自建服务」「效率与阅读」自由分组',
+          '全屏启动台支持关键字即时检索与分类胶囊过滤',
+          '内置离线矢量图标，内网环境或断网状态下同样清晰'
+        ],
         image: '/screenshots/feature-launchpad.webp',
-        alt: '常用入口：开发工具、自建服务、效率与阅读三组快捷方式',
+        alt: 'KeepDesk 全屏启动台：顶部搜索框、分类筛选胶囊与 12 个内置图标服务入口',
         layout: 'split',
         frame: 'window'
       },
       {
-        id: 'markets',
-        eyebrow: '自选行情',
-        title: '关心的股票和指数，顺便看一眼',
-        desc: '把自选的美股、港股、指数和加密货币放在右上角，价格和涨跌幅自动刷新。不用专门打开行情软件，也不会被它推送打扰。',
-        points: ['美股、港股、指数、加密货币都支持', '涨跌用颜色区分，扫一眼就够', '自选列表在设置里随时增减'],
-        image: '/screenshots/feature-markets.webp',
-        alt: '自选行情：Apple、NVIDIA、Microsoft、腾讯控股、标普 500、比特币',
+        id: 'news',
+        eyebrow: '自选行情与订阅阅读器',
+        title: '行情与技术博客，不用来回切十个标签页',
+        desc: '右上角自动刷新自选美股、港股、指数与加密货币（支持红涨绿跌或美股配色）；右下角与全屏阅读抽屉把你关注的 RSS / Atom 博客、官方公告合并成一条安静时间线。',
+        points: [
+          '支持美股、港股、主要指数与加密货币自动刷新与本地缓存',
+          '并行拉取多路 RSS / Atom 订阅源，合并为按时间排序的清爽列表',
+          '点开「全部资讯」安静扫读标题，感兴趣的直达原文'
+        ],
+        image: '/screenshots/feature-news.webp',
+        alt: 'KeepDesk 全部订阅资讯抽屉：汇总 Tauri Blog、Rust Official、Ink & Switch 等 RSS 文章时间线',
         layout: 'split',
-        frame: 'window',
-        maxWidth: 440
+        frame: 'window'
       },
       {
-        id: 'news',
-        eyebrow: '订阅资讯',
-        title: '关注的博客和新闻，按时间排好',
-        desc: '加入你常读的博客、官方公告或技术周刊的 RSS 订阅，KeepDesk 把它们合并成一条时间线。标题扫一遍，感兴趣的再点开读。',
-        points: ['支持 RSS 与 Atom 订阅源', '多个来源合并成一条时间线', '在应用里直接阅读，也可以跳到原文'],
-        image: '/screenshots/feature-news.webp',
-        alt: '订阅资讯：来自 Tauri Blog、Rust Official、Ink & Switch、Vite Weekly 的文章',
+        id: 'settings',
+        eyebrow: '可视化配置与纸本主题',
+        title: '不用手改 JSON，四套知系色板与多机同步开箱即用',
+        desc: '所有项目、常用入口、自选股票与订阅源都能在偏好设置中可视化增删改查并热保存（每次写入自动保留 config.json.bak 容灾备份）；同时支持森系手记四套色板与腾讯云 COS 加密同步。',
+        points: [
+          '支持浅色纸白 / 深色夜色与墨蓝、沉翠、森绿、赭金四套知系色板',
+          '内置腾讯云 COS 端到端加密同步，公司与家里电脑并发改动自动合并',
+          '设置项热保存并自带损坏回退备份，无需重启应用'
+        ],
+        image: '/screenshots/feature-settings.webp',
+        alt: 'KeepDesk 偏好设置：纸白与夜色明暗切换、四套知系色板、COS 云同步与可视化配置分类',
         layout: 'split',
-        frame: 'window',
-        maxWidth: 440
+        frame: 'window'
       }
     ],
     moreTitle: '还有这些',
     more: [
-      { icon: 'sliders', title: '在应用里改设置', desc: '项目、入口、行情和订阅都能在设置面板里可视化编辑，改完立即生效。' },
-      { icon: 'device', title: '多台电脑同步', desc: '公司和家里的电脑保持同一份配置，两边改动会自动合并。' },
-      { icon: 'eyeOff', title: '一键隐私模式', desc: '投屏或开会时，一下把敏感内容遮起来。' },
-      { icon: 'palette', title: '浅色与深色', desc: '四套配色、两种明暗，跟你的桌面风格搭配。' },
-      { icon: 'zap', title: '启动快、占用小', desc: '原生桌面应用，不需要浏览器常驻，也不用架服务器。' },
-      { icon: 'folder', title: '免安装', desc: 'Windows 版是一个单文件，放在哪个文件夹都能直接运行。' }
+      { icon: 'download', title: '内置签名自动更新', desc: '启动自动检测 GitHub Releases 并校验 minisign 签名，一键原位替换升级不丢配置。' },
+      { icon: 'device', title: '多台电脑结构化合并', desc: '公司和家里电脑共用一份工作台配置，增删项目与待办自动结构化合并。' },
+      { icon: 'eyeOff', title: '一键隐私模式', desc: '投屏或开会时，一下把敏感项目标题与行情金额遮起来。' },
+      { icon: 'palette', title: '森系手记纸本与衬线排版', desc: '顶部羊齿草扉页时钟配内置 Keep Serif 衬线字号体系，全天候看屏更柔和。' },
+      { icon: 'zap', title: 'Rust 原生轻量快启', desc: 'Tauri 2 原生桌面应用，不常驻臃肿浏览器标签页，也无需自建后台服务。' },
+      { icon: 'folder', title: '免安装单文件便携', desc: 'Windows 版单文件双击即用，首次打开自动初始化示例配置，macOS 通用包原生支持双芯片。' }
     ]
   },
   privacy: {
@@ -159,23 +173,23 @@ export const zhCN: I18nContent = {
     title: '你的工作台，不经过别人的服务器',
     desc: 'KeepDesk 直接从 GitHub、行情和 RSS 源取数据，中间没有我们的服务器，也不需要注册账号。',
     items: [
-      { icon: 'folder', title: '配置存在本机', desc: '你的项目、入口和订阅都保存在本地，每次修改还会自动留一份备份。' },
-      { icon: 'lock', title: '同步前先加密', desc: '多台电脑同步配置时，数据在本机加密后才上传，云端只有密文。' },
-      { icon: 'shield', title: '不需要注册', desc: '没有账号、没有广告、没有统计追踪，打开就能用。' },
-      { icon: 'git', title: '代码完全公开', desc: '所有源码都在 GitHub 上，联网请求了什么、存在哪，任何人都可以查。' }
+      { icon: 'folder', title: '配置存在本机', desc: '你的项目、入口和订阅都保存在本地 config.json，每次修改还会自动留一份 .bak 备份。' },
+      { icon: 'lock', title: '同步前先加密', desc: '多台电脑同步配置时，数据在本机经 Argon2id + XChaCha20-Poly1305 加密后才上传，云端只有密文。' },
+      { icon: 'shield', title: '安全外链与免注册', desc: '严格 CSP 与协议白名单校验外链；没有账号、没有广告、没有统计追踪。' },
+      { icon: 'git', title: '代码完全公开', desc: '所有源码都在 GitHub 上，联网请求了什么、存在哪，任何人都可以审查。' }
     ],
     linkText: '了解同步与隐私的技术细节',
     linkHref: '/docs/sync-and-privacy'
   },
   getApp: {
     title: '给你的每一天一个井然有序的开始',
-    desc: 'Windows 版是一个免安装的单文件，放进任意文件夹就能用；macOS 版同时支持 Apple 芯片和 Intel 芯片。第一次打开会自动生成一份示例配置。',
+    desc: 'Windows 版是一个免安装的单文件，放进任意文件夹就能用；macOS 版同时支持 Apple 芯片和 Intel 芯片。内置签名自动更新，首次打开会自动生成一份示例配置。',
     downloadWin: '下载 Windows 版',
-    downloadWinSub: 'Windows 10 / 11 · 免安装',
+    downloadWinSub: 'Windows 10 / 11 · 免安装单文件',
     downloadMac: '下载 macOS 版',
     downloadMacSub: 'macOS 11+ · Apple 芯片与 Intel',
     allReleases: '全部版本与更新说明',
-    guide: '安装指南',
+    guide: '安装与更新指南',
     guideHref: '/docs/getting-started',
     source: '在 GitHub 上查看',
     note: '免费、开源。macOS 版首次打开时，请在「访达」里右键点按应用并选择「打开」。',
@@ -183,7 +197,7 @@ export const zhCN: I18nContent = {
   },
   family: {
     title: '知系 · Keep Suite',
-    desc: 'KeepDesk 是知系的一员。三款应用风格一致、各管一件事，数据都只留在你自己手里。',
+    desc: 'KeepDesk 是知系的一员。四款应用共享同一套纸本美学与加密同步基因，各管一件事，数据都只留在你自己手里。',
     currentLabel: '当前',
     visit: '去看看'
   }
@@ -200,75 +214,89 @@ export const enUS: I18nContent = {
   hero: {
     eyebrow: 'KeepDesk',
     title: 'Start every day in order.',
-    tagline: 'Everything you care about today, on one screen',
+    tagline: 'Everything you care about today, on one paper-toned desktop screen',
     subtitle:
-      'Where your projects stand, the sites and services you use every day, how your watchlist is moving, and what’s new on the blogs you follow — KeepDesk gathers them into one window, so you can close those dozen browser tabs.',
+      'Where your projects stand, the sites and self-hosted services you open daily, how your watchlist is moving, and what’s new on the blogs you follow — KeepDesk gathers them into one calm ink-cobalt Bento window, so you can close those dozen browser tabs.',
     primaryCta: 'Get KeepDesk',
     secondaryCta: 'See what it does',
     platforms: ['Windows', 'macOS', 'Linux'],
     image: '/screenshots/keepdesk-desktop-light.webp',
-    imageAlt: 'KeepDesk overview with projects, shortcuts, watchlist and news'
+    imageAlt: 'KeepDesk paper-toned Bento dashboard with botanical cover clock, projects, shortcuts, watchlist and news'
   },
   features: {
     badge: 'Features',
-    title: 'Take it all in at a glance, then get to work',
-    desc: 'No sidebar, no nested menus. What you check most is laid out on the first screen; everything else is one click away.',
+    title: 'Take it all in at a glance, expand only when you need focus',
+    desc: 'No sidebar, no nested menus. Your four highest-frequency panels sit cleanly on one paper-toned screen, with focused drawers for project checklists, full-screen launchpad search and reading.',
     items: [
       {
         id: 'projects',
-        eyebrow: 'Projects',
-        title: 'Know where every project stands',
-        desc: 'Each project gets a card: a progress bar, how many to-dos are done, and when the last commit landed. Link a GitHub repo and issues and stars update on their own.',
-        points: ['Progress, to-dos and milestones on one card', 'Latest commits, issues and stars from GitHub', 'Open a card to check off or add to-dos'],
+        eyebrow: 'Projects & detail drawer',
+        title: 'Know where every project stands, down to the next to-do',
+        desc: 'Each active project gets a crisp progress card backed by live GitHub commits, open issues and stars. Click any card to open its focused drawer, check off to-dos, track milestones or jump to the repo.',
+        points: [
+          'Progress bar, interactive to-dos and milestones in one focused sheet',
+          'Live GitHub commit age, open issue count and stars per repo',
+          'Checking off to-dos recalculates progress and hot-saves with automatic backup'
+        ],
         image: '/screenshots/feature-projects.webp',
-        alt: 'Projects panel with progress bars, to-dos and GitHub info',
+        alt: 'KeepDesk project detail sheet showing progress bar, latest commit, checklist and milestones',
         layout: 'split',
         frame: 'window'
       },
       {
         id: 'launchpad',
-        eyebrow: 'Shortcuts',
-        title: 'Your everyday sites and services, neatly in place',
-        desc: 'GitHub, cloud storage, your home NAS and dashboards, notes and calendar — grouped and one click away in your browser. When the list grows, open the full-screen launchpad and search.',
-        points: ['Group by developer tools, self-hosted services and more', 'Full-screen launchpad with instant search', 'Icons are built in, so they work even offline'],
+        eyebrow: 'Shortcuts & full-screen launchpad',
+        title: 'Everyday sites and self-hosted services, searchable in a split second',
+        desc: 'Group GitHub, cloud consoles, home NAS, Grafana dashboards, docs and calendar right on the main screen — or expand the full-screen Launchpad to filter by category and keyword.',
+        points: [
+          'Organize into Developer Tools, Self-Hosted Services, Reading & Productivity',
+          'Full-screen Launchpad with instant keyword search and category pills',
+          'Bundled vector icons work crisply even on offline or LAN-only networks'
+        ],
         image: '/screenshots/feature-launchpad.webp',
-        alt: 'Shortcuts grouped into developer tools, self-hosted services and productivity',
+        alt: 'KeepDesk full-screen launchpad with search bar, category filters and grouped service tiles',
         layout: 'split',
         frame: 'window'
       },
       {
-        id: 'markets',
-        eyebrow: 'Watchlist',
-        title: 'A quick look at the markets you follow',
-        desc: 'Keep your US and Hong Kong stocks, indices and crypto in the top corner, with prices and daily change refreshed automatically. No trading app to open, no push notifications.',
-        points: ['Stocks, indices and crypto', 'Gains and losses color-coded for a quick scan', 'Edit your watchlist anytime in settings'],
-        image: '/screenshots/feature-markets.webp',
-        alt: 'Watchlist with Apple, NVIDIA, Microsoft, Tencent, S&P 500 and Bitcoin',
+        id: 'news',
+        eyebrow: 'Markets & RSS reader',
+        title: 'Watchlist quotes and tech feeds, without ten browser tabs',
+        desc: 'Keep US/HK stocks, indices and crypto updating quietly in the top-right card, while parallel RSS and Atom feeds merge into a single chronological reading timeline.',
+        points: [
+          'Stocks, indices and crypto with US or CN gain/loss color schemes',
+          'Parallel RSS and Atom aggregation into one calm chronological feed',
+          'Expand the full news sheet to skim headlines and jump straight to originals'
+        ],
+        image: '/screenshots/feature-news.webp',
+        alt: 'KeepDesk full news reader sheet listing aggregated RSS articles from engineering blogs',
         layout: 'split',
-        frame: 'window',
-        maxWidth: 440
+        frame: 'window'
       },
       {
-        id: 'news',
-        eyebrow: 'Reading',
-        title: 'The blogs and news you follow, in one timeline',
-        desc: 'Add RSS feeds from the blogs, release notes and newsletters you read, and KeepDesk merges them into a single timeline. Skim the headlines, open what catches your eye.',
-        points: ['RSS and Atom feeds', 'Many sources, one timeline', 'Read in the app or jump to the original'],
-        image: '/screenshots/feature-news.webp',
-        alt: 'News timeline from Tauri Blog, Rust Official, Ink & Switch and Vite Weekly',
+        id: 'settings',
+        eyebrow: 'Visual config, paper themes & sync',
+        title: 'Configure everything visually, synced encrypted across machines',
+        desc: 'Add or edit projects, shortcuts, tickers and feeds visually inside Settings — hot-saved to config.json with an automatic .bak rollback copy. Pick any of the four Keep Suite paper palettes and enable encrypted Tencent COS sync.',
+        points: [
+          'Paper Light / Night Dark plus Cobalt, Emerald, Sage and Warm Ochre palettes',
+          'End-to-end encrypted COS sync merges edits across work and home desktops',
+          'Live hot-save with automatic backup protection — zero manual restarts'
+        ],
+        image: '/screenshots/feature-settings.webp',
+        alt: 'KeepDesk settings modal displaying paper/night mode, four Keep Suite palettes and config tabs',
         layout: 'split',
-        frame: 'window',
-        maxWidth: 440
+        frame: 'window'
       }
     ],
     moreTitle: 'And also',
     more: [
-      { icon: 'sliders', title: 'Settings in the app', desc: 'Edit projects, shortcuts, watchlist and feeds visually — changes apply instantly.' },
-      { icon: 'device', title: 'Sync across computers', desc: 'Keep work and home machines on the same setup; edits on both sides are merged.' },
-      { icon: 'eyeOff', title: 'Privacy mode', desc: 'Hide sensitive details in one click when sharing your screen.' },
-      { icon: 'palette', title: 'Light & dark', desc: 'Four palettes in light and dark to match your desktop.' },
-      { icon: 'zap', title: 'Fast and light', desc: 'A native desktop app. No browser tab to keep open, no server to run.' },
-      { icon: 'folder', title: 'No installer', desc: 'On Windows it’s a single file that runs from any folder.' }
+      { icon: 'download', title: 'Signed built-in updates', desc: 'Checks GitHub Releases on launch, verifies minisign signatures and updates in place.' },
+      { icon: 'device', title: 'Structured multi-PC sync', desc: 'Keep work and home setups aligned — concurrent project and feed edits merge cleanly.' },
+      { icon: 'eyeOff', title: 'One-click privacy mode', desc: 'Mask sensitive details instantly when sharing your screen or presenting.' },
+      { icon: 'palette', title: 'Paper tone & Keep Serif', desc: 'Botanical cover header with live serif clock and refined suite typography scale.' },
+      { icon: 'zap', title: 'Fast native Rust app', desc: 'Built on Tauri 2 — no heavy browser tab sitting open, no local server to manage.' },
+      { icon: 'folder', title: 'Portable single file', desc: 'Drop the Windows .exe anywhere and run, or install the universal macOS .dmg.' }
     ]
   },
   privacy: {
@@ -276,23 +304,23 @@ export const enUS: I18nContent = {
     title: 'Your desk never passes through our servers',
     desc: 'KeepDesk fetches straight from GitHub, market data and RSS sources. There’s no server of ours in between and no account to create.',
     items: [
-      { icon: 'folder', title: 'Stored on your device', desc: 'Projects, shortcuts and feeds live locally, with an automatic backup on every change.' },
-      { icon: 'lock', title: 'Encrypted before sync', desc: 'When syncing between computers, data is encrypted locally first. The cloud only sees ciphertext.' },
-      { icon: 'shield', title: 'No sign-up', desc: 'No account, no ads, no tracking. Just open it.' },
-      { icon: 'git', title: 'Fully open source', desc: 'All the code is on GitHub, so anyone can check what it requests and where it stores data.' }
+      { icon: 'folder', title: 'Stored on your device', desc: 'Projects, shortcuts and feeds live locally in config.json, backed up automatically on every change.' },
+      { icon: 'lock', title: 'Encrypted before sync', desc: 'When syncing between computers, data is Argon2id + XChaCha20-Poly1305 encrypted before upload.' },
+      { icon: 'shield', title: 'Safe links & no sign-up', desc: 'Strict CSP and URL protocol checks; no account, no ads, no tracking.' },
+      { icon: 'git', title: 'Fully open source', desc: 'All the code is on GitHub, so anyone can audit every network call and storage path.' }
     ],
     linkText: 'Technical details on sync and privacy',
     linkHref: '/en/docs/sync-and-privacy'
   },
   getApp: {
     title: 'Give every day an orderly start',
-    desc: 'On Windows it is a single portable file that runs from any folder. The Mac version runs natively on both Apple silicon and Intel. The first launch creates a sample setup for you.',
+    desc: 'On Windows it is a single portable file that runs from any folder. The Mac version runs natively on both Apple silicon and Intel, with signed in-place auto-updates built right in.',
     downloadWin: 'Download for Windows',
-    downloadWinSub: 'Windows 10 / 11 · portable',
+    downloadWinSub: 'Windows 10 / 11 · portable .exe',
     downloadMac: 'Download for macOS',
     downloadMacSub: 'macOS 11+ · Apple silicon & Intel',
     allReleases: 'All releases & notes',
-    guide: 'Installation guide',
+    guide: 'Install & update guide',
     guideHref: '/en/docs/getting-started',
     source: 'View on GitHub',
     note: 'Free and open source. On first launch on macOS, right-click the app in Finder and choose Open.',
@@ -300,7 +328,7 @@ export const enUS: I18nContent = {
   },
   family: {
     title: 'The Keep Suite',
-    desc: 'KeepDesk is part of the Keep Suite: three apps with one look, each doing one job, all keeping your data in your hands.',
+    desc: 'KeepDesk is part of the Keep Suite: four apps sharing one paper-toned craft and encrypted sync core, each focused on one part of life, all keeping your data yours.',
     currentLabel: 'You are here',
     visit: 'Take a look'
   }
